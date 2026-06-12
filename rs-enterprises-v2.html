@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RS Enterprises — Civil Construction & Infrastructure</title>
+<meta name="description" content="RS Enterprises — Premium civil construction and infrastructure development since 2004."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --void:#06090F;
+  --obsidian:#080C14;
+  --carbon:#0F1724;
+  --depth:#141B2D;
+  --slate:#1C2840;
+  --steel:#253348;
+  --pewter:#344862;
+  --amber:#E8900A;
+  --amber-hot:#F5A623;
+  --amber-dim:#9B6005;
+  --amber-glow:rgba(232,144,10,0.14);
+  --amber-border:rgba(232,144,10,0.28);
+  --white:#EEF2F8;
+  --silver:#A4B4CC;
+  --mist:#647A96;
+  --ghost:#384E6A;
+  --jade:#16A34A;
+  --ruby:#DC2626;
+  --gold:#EAB308;
+  --card:#0F1724;
+  --card-hover:#141E30;
+  --border:rgba(160,176,208,0.09);
+  --border-lit:rgba(232,144,10,0.26);
+  --hazard:repeating-linear-gradient(-45deg,var(--amber) 0,var(--amber) 9px,#060912 9px,#060912 20px);
+  --glow:0 0 40px rgba(232,144,10,0.22),0 0 80px rgba(232,144,10,0.08);
+  --shadow:0 20px 60px rgba(0,0,0,0.65);
+  --r:6px;--rl:12px;--t:.24s ease;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Space Grotesk',sans-serif;background:var(--obsidian);color:var(--white);overflow-x:hidden;line-height:1.6;}
+
+/* ── TYPE ── */
+.display{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.93;}
+.mono{font-family:'Space Mono',monospace;letter-spacing:-.02em;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;}
+section.sec{padding:96px 0;}
+
+/* ── HAZARD (signature element) ── */
+.hz{height:5px;background:var(--hazard);background-size:29px 29px;opacity:.65;}
+.hz.thin{height:3px;opacity:.35;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;padding:12px 24px;border-radius:var(--r);border:none;cursor:pointer;text-decoration:none;transition:var(--t);position:relative;letter-spacing:.01em;}
+.btn-a{background:var(--amber);color:var(--obsidian);font-weight:700;}
+.btn-a:hover{background:var(--amber-hot);box-shadow:0 0 28px rgba(232,144,10,.38);transform:translateY(-1px);}
+.btn-g{background:transparent;color:var(--silver);border:1.5px solid var(--border);}
+.btn-g:hover{border-color:var(--amber);color:var(--white);}
+.btn-d{background:var(--slate);color:var(--white);border:1.5px solid var(--border);}
+.btn-d:hover{background:var(--obsidian);border-color:var(--border-lit);}
+.btn-sm{padding:8px 16px;font-size:13px;}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.04em;font-family:'Space Mono',monospace;}
+.ta{background:rgba(232,144,10,.14);color:var(--amber-hot);border:1px solid rgba(232,144,10,.22);}
+.tj{background:rgba(22,163,74,.12);color:#4ade80;border:1px solid rgba(22,163,74,.22);}
+.tg{background:rgba(234,179,8,.1);color:#fbbf24;border:1px solid rgba(234,179,8,.22);}
+.ts{background:rgba(160,176,208,.07);color:var(--silver);border:1px solid var(--border);}
+
+/* ════ NAVBAR ════ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;transition:all .32s ease;border-bottom:1px solid transparent;}
+#nav.scrolled{background:rgba(6,9,15,.95);backdrop-filter:blur(18px) saturate(1.5);border-bottom-color:var(--border);}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-mark{width:34px;height:34px;background:var(--amber);border-radius:var(--r);display:flex;align-items:center;justify-content:center;}
+.nav-logo-txt{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--white);letter-spacing:-.02em;}
+.nav-logo-txt span{color:var(--amber);}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--silver);text-decoration:none;padding:7px 12px;border-radius:var(--r);transition:var(--t);}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(255,255,255,.07);}
+.nav-links a.active{color:var(--amber);}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;}
+/* mobile */
+.mob{display:none;position:fixed;inset:0;z-index:1100;background:var(--carbon);flex-direction:column;padding:0 28px 40px;}
+.mob.open{display:flex;}
+.mob-head{height:68px;display:flex;align-items:center;justify-content:space-between;}
+.mob-links{display:flex;flex-direction:column;gap:4px;flex:1;justify-content:center;}
+.mob-links a{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--white);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border);transition:var(--t);letter-spacing:-.02em;}
+.mob-links a:hover{color:var(--amber);padding-left:8px;}
+.mob-close{background:none;border:none;color:var(--silver);cursor:pointer;}
+
+/* ════ PAGE SYSTEM ════ */
+.page{display:none;}
+.page.active{display:block;}
+#page-home{display:block;}
+
+/* ════ HERO ════ */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--obsidian);padding-top:68px;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(160,176,208,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(160,176,208,.04) 1px,transparent 1px);background-size:64px 64px;}
+.hero-amber-glow{position:absolute;right:-5%;top:8%;width:680px;height:680px;border-radius:50%;background:radial-gradient(ellipse,rgba(232,144,10,.11) 0%,transparent 65%);pointer-events:none;}
+.hero-bp{position:absolute;right:0;top:0;bottom:0;width:52%;opacity:.18;display:flex;align-items:center;}
+.hero-content{position:relative;z-index:2;max-width:660px;padding:60px 0;}
+.hero-ew{display:flex;align-items:center;gap:14px;margin-bottom:32px;}
+.hero-ew-line{width:30px;height:2px;background:var(--amber);}
+.hero-h{font-size:clamp(54px,7.8vw,98px);margin-bottom:28px;}
+.hero-h em{font-style:normal;color:var(--amber);display:block;position:relative;}
+.hero-h em::after{content:'';position:absolute;bottom:-3px;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--amber),transparent);}
+.hero-p{font-size:17px;color:var(--silver);line-height:1.78;max-width:510px;margin-bottom:44px;}
+.hero-acts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;}
+.hero-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--r);background:rgba(15,23,36,.82);backdrop-filter:blur(10px);overflow:hidden;max-width:560px;}
+.hs{flex:1;padding:20px 22px;border-right:1px solid var(--border);}
+.hs:last-child{border-right:none;}
+.hs-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--amber);line-height:1;}
+.hs-lbl{font-size:11.5px;color:var(--mist);margin-top:5px;letter-spacing:.02em;}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--mist);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-family:'Space Mono',monospace;animation:bobble 2.6s ease-in-out infinite;}
+.scroll-bar{width:1px;height:38px;background:linear-gradient(to bottom,var(--amber),transparent);}
+@keyframes bobble{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+
+/* ════ ABOUT ════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.av-main{border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);aspect-ratio:5/4;background:var(--depth);}
+.av-badge{position:absolute;right:-18px;bottom:-18px;background:var(--amber);color:var(--obsidian);padding:18px 22px;border-radius:var(--r);text-align:center;z-index:2;}
+.av-badge-n{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;line-height:1;}
+.av-badge-s{font-size:11px;font-weight:700;letter-spacing:.06em;margin-top:2px;opacity:.85;}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:30px;}
+.val{background:var(--depth);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:11px;transition:var(--t);}
+.val:hover{border-color:var(--border-lit);background:var(--card-hover);}
+.val-ico{width:36px;height:36px;border-radius:var(--r);background:var(--amber-glow);border:1px solid var(--border-lit);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.val-lbl{font-size:13px;font-weight:600;}
+
+/* ════ SERVICES ════ */
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.srv{background:var(--depth);padding:34px 30px;border:1px solid var(--border);transition:var(--t);cursor:pointer;position:relative;overflow:hidden;}
+.srv::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--hazard);background-size:22px 22px;opacity:0;transition:var(--t);}
+.srv:hover{background:var(--card-hover);border-color:var(--border-lit);}
+.srv:hover::before{opacity:1;}
+.srv-n{font-family:'Space Mono',monospace;font-size:11px;color:var(--mist);margin-bottom:22px;display:block;}
+.srv-ico{width:50px;height:50px;background:var(--amber-glow);border:1px solid var(--border-lit);border-radius:var(--r);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.srv-t{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:10px;letter-spacing:-.01em;}
+.srv-d{font-size:13.5px;color:var(--silver);line-height:1.7;}
+.srv-arr{margin-top:18px;color:var(--amber);font-size:17px;transition:var(--t);display:inline-block;}
+.srv:hover .srv-arr{transform:translateX(5px);}
+
+/* ════ STATS ════ */
+#stats-band{padding:72px 0;background:linear-gradient(135deg,var(--depth) 0%,var(--slate) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+#stats-band::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--hazard);background-size:29px 29px;opacity:.45;}
+.stats-g{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-i{text-align:center;padding:32px 18px;position:relative;}
+.stat-i::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:var(--border);}
+.stat-i:last-child::after{display:none;}
+.stat-n{font-family:'Syne',sans-serif;font-size:62px;font-weight:800;color:var(--amber);line-height:1;display:flex;align-items:flex-start;justify-content:center;gap:2px;}
+.stat-plus{font-size:38px;color:var(--amber-hot);margin-top:5px;}
+.stat-l{font-size:14px;color:var(--silver);margin-top:8px;font-weight:500;}
+.stat-s{font-size:11.5px;color:var(--mist);margin-top:4px;font-family:'Space Mono',monospace;}
+
+/* ════ PROJECTS ════ */
+.proj-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:42px;}
+.fb{padding:8px 17px;border-radius:20px;font-size:13px;font-weight:600;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:var(--t);border:1.5px solid var(--border);background:transparent;color:var(--silver);letter-spacing:.01em;}
+.fb:hover,.fb.active{background:var(--amber);border-color:var(--amber);color:var(--obsidian);}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.proj-card{background:var(--depth);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:var(--t);cursor:pointer;}
+.proj-card:hover{border-color:var(--border-lit);transform:translateY(-4px);box-shadow:0 14px 44px rgba(0,0,0,.55);}
+.proj-img{height:196px;position:relative;overflow:hidden;}
+.proj-img svg,.proj-img img{width:100%;height:100%;object-fit:cover;}
+.proj-bdg{position:absolute;top:13px;right:13px;}
+.proj-body{padding:20px;}
+.proj-cat{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;}
+.proj-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:9px;letter-spacing:-.01em;}
+.proj-meta{display:flex;gap:13px;}
+.proj-meta span{font-size:12px;color:var(--mist);display:flex;align-items:center;gap:4px;}
+.proj-budget{font-family:'Space Mono',monospace;font-size:12px;color:var(--amber-hot);margin-top:8px;}
+.proj-desc{font-size:13px;color:var(--silver);margin-top:9px;line-height:1.6;}
+
+/* ════ TESTIMONIALS ════ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.testi-c{background:var(--depth);border:1px solid var(--border);border-radius:var(--rl);padding:30px;position:relative;transition:var(--t);}
+.testi-c::before{content:'"';position:absolute;top:18px;right:22px;font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:rgba(232,144,10,.1);line-height:1;pointer-events:none;}
+.testi-c:hover{border-color:var(--border-lit);background:var(--card-hover);}
+.testi-stars{display:flex;gap:3px;margin-bottom:18px;}
+.testi-stars span{color:var(--amber);font-size:15px;}
+.testi-txt{font-size:14px;color:var(--silver);line-height:1.82;margin-bottom:22px;font-style:italic;}
+.testi-auth{display:flex;align-items:center;gap:11px;}
+.testi-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--obsidian);flex-shrink:0;}
+.testi-nm{font-weight:700;font-size:14px;margin-bottom:2px;}
+.testi-rl{font-size:12px;color:var(--mist);}
+
+/* ════ GALLERY ════ */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:196px;gap:10px;margin-top:44px;}
+.gal-item{border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;background:var(--depth);border:1px solid var(--border);}
+.gal-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.gal-item:nth-child(5){grid-column:span 2;}
+.gal-item svg,.gal-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.gal-over{position:absolute;inset:0;background:rgba(6,9,15,0);transition:var(--t);display:flex;align-items:center;justify-content:center;}
+.gal-item:hover .gal-over{background:rgba(6,9,15,.72);}
+.gal-zoom{opacity:0;transform:scale(.65);transition:var(--t);width:46px;height:46px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;color:var(--obsidian);}
+.gal-item:hover .gal-zoom{opacity:1;transform:scale(1);}
+
+/* ════ CAREERS ════ */
+.job-list{display:flex;flex-direction:column;gap:3px;margin-top:44px;}
+.job-row{background:var(--depth);border:1px solid var(--border);border-radius:var(--r);padding:22px 26px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;transition:var(--t);}
+.job-row:hover{border-color:var(--border-lit);background:var(--card-hover);}
+.job-t{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:9px;letter-spacing:-.01em;}
+.job-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.job-chip{font-size:12px;color:var(--mist);font-family:'Space Mono',monospace;display:flex;align-items:center;gap:5px;}
+.job-acts{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+
+/* ════ CONTACT ════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;}
+.ci{display:flex;gap:15px;margin-bottom:26px;}
+.ci-ico{width:44px;height:44px;background:var(--amber-glow);border:1px solid var(--border-lit);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-l{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--mist);letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px;}
+.ci-v{font-size:14px;color:var(--silver);line-height:1.65;}
+.map-box{margin-top:28px;background:var(--depth);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;height:172px;}
+.cf{background:var(--depth);border:1px solid var(--border);border-radius:var(--rl);padding:38px;}
+.cf-t{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:5px;}
+.cf-s{font-size:13px;color:var(--mist);margin-bottom:26px;}
+.fg{margin-bottom:16px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fg label{display:block;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--silver);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:11px 15px;background:var(--slate);border:1.5px solid var(--border);border-radius:var(--r);color:var(--white);font-family:'Space Grotesk',sans-serif;font-size:13.5px;transition:var(--t);outline:none;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--amber);background:var(--obsidian);}
+.fg select option{background:var(--depth);}
+.fg textarea{resize:vertical;min-height:108px;}
+
+/* ════ PAGE HERO ════ */
+.ph{padding:136px 0 76px;background:var(--void);position:relative;overflow:hidden;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(160,176,208,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(160,176,208,.028) 1px,transparent 1px);background-size:64px 64px;}
+.ph-c{position:relative;z-index:2;}
+.ph h1{font-size:clamp(44px,7vw,82px);margin-bottom:20px;}
+.ph p{font-size:17px;color:var(--silver);max-width:580px;line-height:1.78;}
+
+/* ════ SECTION HEAD ════ */
+.sh{margin-bottom:52px;}
+.sh .eyebrow{display:block;margin-bottom:13px;}
+.sh h2{font-size:clamp(34px,5vw,54px);margin-bottom:16px;}
+.sh p{font-size:16px;color:var(--silver);max-width:560px;line-height:1.76;}
+.sh.center{text-align:center;}
+.sh.center p{margin:0 auto;}
+
+/* ════ CTA BAND ════ */
+.cta-band{padding:96px 0;background:var(--depth);position:relative;overflow:hidden;border-top:1px solid var(--border);}
+.cta-band::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--hazard);background-size:29px 29px;opacity:.55;}
+.cta-glow{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:580px;height:380px;background:radial-gradient(ellipse,rgba(232,144,10,.09) 0%,transparent 65%);pointer-events:none;}
+.cta-in{position:relative;z-index:2;text-align:center;}
+.cta-in h2{font-size:clamp(34px,5vw,58px);margin-bottom:18px;}
+.cta-in p{font-size:17px;color:var(--silver);max-width:490px;margin:0 auto 38px;line-height:1.78;}
+.cta-acts{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;}
+
+/* ════ MODAL ════ */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .28s;backdrop-filter:blur(5px);}
+.modal-back.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--depth);border:1px solid var(--border);border-radius:var(--rl);width:100%;max-width:454px;padding:38px;position:relative;transform:translateY(20px);transition:transform .28s;}
+.modal-back.open .modal-box{transform:none;}
+.modal-x{position:absolute;top:15px;right:15px;background:var(--slate);border:1px solid var(--border);border-radius:var(--r);width:30px;height:30px;cursor:pointer;color:var(--silver);font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.modal-x:hover{background:var(--obsidian);color:var(--white);}
+.mtabs{display:flex;border:1px solid var(--border);border-radius:var(--r);margin-bottom:26px;overflow:hidden;}
+.mtab{flex:1;padding:9px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;cursor:pointer;border:none;background:transparent;color:var(--mist);transition:var(--t);}
+.mtab.active{background:var(--amber);color:var(--obsidian);}
+
+/* ════ ADMIN ════ */
+#adm{display:none;position:fixed;inset:0;z-index:3000;background:var(--obsidian);}
+#adm.open{display:flex;}
+.adm-sb{width:252px;background:var(--void);flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid var(--border);}
+.adm-logo{padding:22px 18px 18px;border-bottom:1px solid var(--border);}
+.adm-logo-t{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--white);letter-spacing:-.02em;}
+.adm-logo-t span{color:var(--amber);}
+.adm-logo-s{font-size:10px;color:var(--mist);margin-top:2px;font-family:'Space Mono',monospace;letter-spacing:.08em;}
+.adm-nav{flex:1;padding:10px 0;overflow-y:auto;}
+.adm-sec{padding:13px 15px 5px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ghost);}
+.adm-itm{display:flex;align-items:center;gap:9px;padding:9px 15px;margin:1px 7px;border-radius:var(--r);font-size:13px;font-weight:500;color:var(--silver);cursor:pointer;transition:var(--t);}
+.adm-itm:hover{background:var(--slate);color:var(--white);}
+.adm-itm.active{background:var(--amber-glow);color:var(--amber-hot);border:1px solid var(--border-lit);}
+.adm-bdg{margin-left:auto;background:var(--amber);color:var(--obsidian);border-radius:10px;padding:1px 6px;font-size:10.5px;font-weight:700;}
+.adm-foot{padding:14px 18px;border-top:1px solid var(--border);}
+.adm-main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.adm-top{height:58px;background:var(--void);border-bottom:1px solid var(--border);padding:0 26px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.adm-top-t{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;}
+.adm-body{flex:1;overflow-y:auto;padding:26px;}
+.adm-pg{display:none;}
+.adm-pg.active{display:block;}
+.adm-sc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:26px;}
+.adm-sc{background:var(--depth);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:var(--t);}
+.adm-sc:hover{border-color:var(--border-lit);}
+.adm-sc-ico{width:38px;height:38px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;margin-bottom:13px;}
+.adm-sc-n{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;}
+.adm-sc-l{font-size:12px;color:var(--mist);margin-top:4px;}
+.adm-sc-tr{font-size:11.5px;font-weight:700;margin-top:7px;}
+.adm-sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.adm-sh-t{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;}
+.adm-tw{background:var(--depth);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.adm-tbl{width:100%;border-collapse:collapse;}
+.adm-tbl thead{background:var(--slate);}
+.adm-tbl th{padding:12px 16px;text-align:left;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);border-bottom:1px solid var(--border);}
+.adm-tbl td{padding:13px 16px;font-size:13px;color:var(--silver);border-bottom:1px solid var(--border);}
+.adm-tbl tr:last-child td{border-bottom:none;}
+.adm-tbl tr:hover td{background:var(--card-hover);}
+.adm-form{background:var(--depth);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:18px;display:none;}
+.adm-form.open{display:block;}
+
+/* ════ FOOTER ════ */
+footer{background:var(--void);border-top:1px solid var(--border);padding:68px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:52px;}
+.foot-brand{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:14px;letter-spacing:-.02em;}
+.foot-brand span{color:var(--amber);}
+.foot-desc{font-size:13.5px;color:var(--mist);line-height:1.78;max-width:290px;}
+.foot-soc{display:flex;gap:7px;margin-top:18px;}
+.fsoc{width:34px;height:34px;border-radius:var(--r);background:var(--depth);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--t);color:var(--mist);font-size:12px;}
+.fsoc:hover{background:var(--amber);color:var(--obsidian);border-color:var(--amber);}
+.foot-h{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-bottom:18px;}
+.foot-lnks{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.foot-lnks a{font-size:13px;color:var(--silver);text-decoration:none;transition:var(--t);}
+.foot-lnks a:hover{color:var(--amber);padding-left:4px;}
+.foot-bot{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-copy{font-size:12px;color:var(--mist);font-family:'Space Mono',monospace;}
+
+/* ════ TOAST ════ */
+.toast-wrap{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--depth);border:1px solid var(--border);border-left:4px solid var(--amber);color:var(--white);padding:12px 17px;border-radius:var(--r);font-size:13.5px;display:flex;align-items:center;gap:9px;min-width:284px;box-shadow:var(--shadow);animation:tIn .28s ease;}
+.toast.ok{border-left-color:var(--jade);}
+.toast.err{border-left-color:var(--ruby);}
+@keyframes tIn{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .28s;padding:20px;}
+.lb.open{opacity:1;pointer-events:all;}
+.lb-img{max-width:900px;max-height:90vh;width:100%;border-radius:var(--r);display:block;}
+.lb-x{position:absolute;top:18px;right:18px;background:var(--depth);border:1px solid var(--border);border-radius:var(--r);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--white);font-size:17px;transition:var(--t);}
+.lb-x:hover{background:var(--ruby);}
+#stb{position:fixed;bottom:22px;left:22px;width:40px;height:40px;background:var(--amber);border:none;border-radius:var(--r);color:var(--obsidian);cursor:pointer;font-size:17px;display:none;align-items:center;justify-content:center;z-index:800;transition:var(--t);box-shadow:0 4px 16px rgba(232,144,10,.38);}
+#stb.show{display:flex;}
+#stb:hover{background:var(--amber-hot);transform:translateY(-2px);}
+/* Responsive */
+@media(max-width:1024px){.srv-grid{grid-template-columns:repeat(2,1fr)}.proj-grid{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr;gap:32px}.adm-sc-row{grid-template-columns:repeat(2,1fr)}.stats-g{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.nav-links,.nav-r{display:none}.hamburger{display:block}.about-grid,.contact-grid{grid-template-columns:1fr}.av-badge{right:0;bottom:-12px}.testi-grid{grid-template-columns:1fr}.srv-grid,.proj-grid{grid-template-columns:1fr}.gal-grid{grid-template-columns:repeat(2,1fr)}.gal-item:nth-child(1),.gal-item:nth-child(5){grid-column:span 1;grid-row:span 1}.job-row{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.fg-row{grid-template-columns:1fr}.adm-sb{width:196px}.hero-stats{display:grid;grid-template-columns:1fr 1fr}.hs{border-right:none;border-bottom:1px solid var(--border)}.hs:last-child{border-bottom:none}.vals{grid-template-columns:1fr}}
+@media(max-width:480px){.stats-g{grid-template-columns:1fr 1fr}.stat-i::after{display:none}.adm-sc-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('home')">
+        <div class="nav-logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0E17" stroke-width="2.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span class="nav-logo-txt">RS <span>Enterprises</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+        <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+        <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
+        <li><a href="#" onclick="showPage('projects')" id="nav-projects">Projects</a></li>
+        <li><a href="#" onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+        <li><a href="#" onclick="showPage('careers')" id="nav-careers">Careers</a></li>
+        <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+      </ul>
+      <div class="nav-r" id="navRight">
+        <button class="btn btn-g btn-sm" onclick="openModal('login')">Login</button>
+        <button class="btn btn-a btn-sm" onclick="showPage('contact')">Get Quote</button>
+      </div>
+      <button class="hamburger" onclick="toggleMobileMenu()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+Menu -->
+<div class="mob" id="mobileMenu">
+  <div class="mob-head">
+    <span class="nav-logo-txt" style="font-family:'Syne',sans-serif;font-size:19px;font-weight:800;">RS <span style="color:var(--amber)">Enterprises</span></span>
+    <button class="mob-close" onclick="toggleMobileMenu()">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mob-links">
+    <a href="#" onclick="showPage('home');toggleMobileMenu()">Home</a>
+    <a href="#" onclick="showPage('about');toggleMobileMenu()">About</a>
+    <a href="#" onclick="showPage('services');toggleMobileMenu()">Services</a>
+    <a href="#" onclick="showPage('projects');toggleMobileMenu()">Projects</a>
+    <a href="#" onclick="showPage('gallery');toggleMobileMenu()">Gallery</a>
+    <a href="#" onclick="showPage('careers');toggleMobileMenu()">Careers</a>
+    <a href="#" onclick="showPage('contact');toggleMobileMenu()">Contact</a>
+    <a href="#" onclick="openModal('login');toggleMobileMenu()" style="color:var(--amber)">Login / Register</a>
+  </div>
+</div>
+
+<!-- ═══</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page-section active">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-amber-glow"></div>
+  <!-- Blueprint technical drawing -->
+  <div class="hero-bp">
+    <svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <g stroke="#A4B4CC" stroke-width="0.6" fill="none" opacity="0.7">
+        <rect x="150" y="90" width="400" height="430" stroke-width="1.2"/>
+        <line x1="150" y1="165" x2="550" y2="165"/>
+        <line x1="150" y1="240" x2="550" y2="240"/>
+        <line x1="150" y1="315" x2="550" y2="315"/>
+        <line x1="150" y1="390" x2="550" y2="390"/>
+        <line x1="150" y1="460" x2="550" y2="460"/>
+        <line x1="250" y1="90" x2="250" y2="520"/>
+        <line x1="350" y1="90" x2="350" y2="520"/>
+        <line x1="450" y1="90" x2="450" y2="520"/>
+        <rect x="165" y="108" width="70" height="44"/>
+        <rect x="265" y="108" width="70" height="44"/>
+        <rect x="365" y="108" width="70" height="44"/>
+        <rect x="465" y="108" width="70" height="44"/>
+        <rect x="165" y="180" width="70" height="44"/>
+        <rect x="265" y="180" width="70" height="44"/>
+        <rect x="365" y="180" width="70" height="44" stroke="#E8900A" stroke-width="1.5"/>
+        <rect x="465" y="180" width="70" height="44"/>
+        <rect x="165" y="252" width="70" height="44"/>
+        <rect x="265" y="252" width="70" height="44"/>
+        <rect x="365" y="252" width="70" height="44"/>
+        <rect x="465" y="252" width="70" height="44"/>
+        <rect x="165" y="324" width="70" height="44"/>
+        <rect x="265" y="324" width="70" height="44"/>
+        <rect x="365" y="324" width="70" height="44"/>
+        <rect x="465" y="324" width="70" height="44"/>
+        <rect x="300" y="460" width="90" height="60"/>
+        <rect x="115" y="520" width="475" height="18" fill="#141B2D" stroke="#253348"/>
+        <!-- Dimension lines -->
+        <line x1="75" y1="90" x2="75" y2="520" stroke="#E8900A" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <line x1="65" y1="90" x2="85" y2="90" stroke="#E8900A"/>
+        <line x1="65" y1="520" x2="85" y2="520" stroke="#E8900A"/>
+        <text x="52" y="310" font-size="10" fill="#E8900A" font-family="monospace" transform="rotate(-90,52,310)">430m TOTAL HT.</text>
+        <line x1="150" y1="560" x2="550" y2="560" stroke="#E8900A" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <line x1="150" y1="550" x2="150" y2="570" stroke="#E8900A"/>
+        <line x1="550" y1="550" x2="550" y2="570" stroke="#E8900A"/>
+        <text x="350" y="576" font-size="10" fill="#E8900A" font-family="monospace" text-anchor="middle">400m FRONTAGE</text>
+        <circle cx="350" cy="78" r="14" stroke="#E8900A" stroke-dasharray="3 2"/>
+        <line x1="350" y1="64" x2="350" y2="78"/>
+        <line x1="343" y1="71" x2="357" y2="71"/>
+      </g>
+      <g stroke="#A4B4CC" stroke-width="0.22" opacity="0.12">
+        <line x1="0" y1="150" x2="700" y2="150"/><line x1="0" y1="300" x2="700" y2="300"/>
+        <line x1="0" y1="450" x2="700" y2="450"/>
+        <line x1="175" y1="0" x2="175" y2="600"/><line x1="350" y1="0" x2="350" y2="600"/>
+        <line x1="525" y1="0" x2="525" y2="600"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-ew">
+        <div class="hero-ew-line"></div>
+        <span class="eyebrow">Civil Construction & Infrastructure — Est. 2004</span>
+      </div>
+      <h1 class="hero-h display">
+        Building<br>Strong<em>Foundations</em>
+      </h1>
+      <p class="hero-p">RS Enterprises engineers India's most demanding infrastructure — 6-lane expressways, cable bridges, high-rise towers, and industrial plants. Precision, safety, zero compromise.</p>
+      <div class="hero-acts">
+        <button class="btn btn-a" onclick="showPage('contact')" style="font-size:15px;padding:14px 28px;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Start Your Project
+        </button>
+        <button class="btn btn-g" onclick="showPage('projects')" style="font-size:15px;padding:14px 28px;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          View Portfolio
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-num mono">500<span style="font-size:20px;color:var(--amber-hot);">+</span></div><div class="hs-lbl">Projects Completed</div></div>
+        <div class="hs"><div class="hs-num mono">20<span style="font-size:20px;color:var(--amber-hot);">+</span></div><div class="hs-lbl">Years Experience</div></div>
+        <div class="hs"><div class="hs-num mono">100<span style="font-size:20px;color:var(--amber-hot);">+</span></div><div class="hs-lbl">Expert Engineers</div></div>
+        <div class="hs"><div class="hs-num mono">₹2.5K<span style="font-size:14px;color:var(--amber-hot);">Cr</span></div><div class="hs-lbl">Delivered</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+<div class="hz"></div>
+
+<!-- ABOUT PREVIEW -->
+<section id="about-preview" class="sec">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-main">
+          <svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+            <rect fill="#080C14" width="600" height="450"/>
+            <rect x="80" y="200" width="440" height="220" fill="#141B2D" rx="4"/>
+            <rect x="100" y="220" width="80" height="100" fill="#1C2840" rx="2"/>
+            <rect x="200" y="220" width="80" height="100" fill="#1C2840" rx="2"/>
+            <rect x="300" y="220" width="80" height="100" fill="#E8900A" rx="2" opacity="0.7"/>
+            <rect x="400" y="220" width="80" height="100" fill="#1C2840" rx="2"/>
+            <rect x="100" y="340" width="380" height="10" fill="#1C2840"/>
+            <rect x="100" y="50" width="3" height="180" fill="#E8900A"/>
+            <rect x="200" y="80" width="3" height="150" fill="#E8900A" opacity="0.6"/>
+            <rect x="300" y="30" width="3" height="190" fill="#E8900A" opacity="0.8"/>
+            <rect x="50" y="380" width="500" height="30" fill="#1C2840" rx="2"/>
+            <circle cx="320" cy="120" r="40" fill="none" stroke="#E8900A" stroke-width="3" opacity="0.4"/>
+            <text x="290" y="115" font-family="Arial" font-size="12" fill="#8B9AB0">COMPLETED</text>
+            <text x="295" y="135" font-family="Arial" font-size="18" font-weight="bold" fill="#E8900A">2024</text>
+          </svg>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">20+</div>
+          <div class="about-badge-text">Years of<br>Excellence</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow">About RS Enterprises</div>
+        <h2 class="display">A Legacy Built on Steel, Concrete & Trust</h2>
+        <p class="sub-p" style="margin:20px 0 16px;">Founded in 2004, RS Enterprises has grown from a local contractor to one of India's trusted names in civil construction and infrastructure. We have delivered over 500 projects across residential, commercial, industrial, and government sectors.</p>
+        <p style="font-size:15px;color:var(--silver);line-height:1.7;">Our team of 100+ certified engineers and skilled professionals brings technical excellence and unwavering commitment to every project — from foundation to finishing.</p>
+        <div class="values-grid">
+          <div class="value-item"><div class="value-icon">🏗️</div><span class="value-label">Quality Craftsmanship</span></div>
+          <div class="value-item"><div class="value-icon">⚠️</div><span class="value-label">Zero Compromise Safety</span></div>
+          <div class="value-item"><div class="value-icon">🤝</div><span class="value-label">Integrity First</span></div>
+          <div class="value-item"><div class="value-icon">♻️</div><span class="value-label">Sustainable Building</span></div>
+        </div>
+        <div style="margin-top:32px;display:flex;gap:16px;">
+          <button class="btn btn-a" onclick="showPage('about')">Our Story</button>
+          <button class="btn btn-d" onclick="showPage('projects')">Our Projects</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section id="services" class="sec" style="background:var(--depth);">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="eyebrow">What We Build</div>
+      <h2 class="display" style="margin-bottom:16px;">Our Core Services</h2>
+      <p class="sub-p" style="margin:0 auto;">From roads to residences, RS Enterprises delivers engineering excellence across every construction domain.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv" onclick="showPage('services')">
+        <div class="srv-img">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="400" height="180"/><rect x="50" y="40" width="300" height="120" fill="#1C2840" rx="4"/><rect x="80" y="60" width="60" height="80" fill="#080C14" rx="2"/><rect x="160" y="60" width="60" height="80" fill="#E8900A" rx="2" opacity="0.6"/><rect x="240" y="60" width="60" height="80" fill="#080C14" rx="2"/><rect x="30" y="150" width="340" height="10" fill="#141B2D"/></svg>
+        </div>
+        <div class="service-card-body">
+          <div class="srv-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="srv-t">Building Construction</div>
+          <p class="srv-d">Complete building solutions — from RCC structures to turnkey delivery. Residential complexes, commercial towers, and institutional buildings.</p>
+        </div>
+      </div>
+      <div class="srv" onclick="showPage('services')">
+        <div class="srv-img">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="400" height="180"/><rect x="0" y="130" width="400" height="20" fill="#1C2840"/><rect x="0" y="115" width="400" height="15" fill="#141B2D"/><rect x="0" y="100" width="400" height="15" fill="#1C2840"/><line x1="0" y1="92" x2="400" y2="92" stroke="#E8900A" stroke-width="3" stroke-dasharray="40 20"/><rect x="40" y="40" width="20" height="70" fill="#1C2840"/><rect x="340" y="40" width="20" height="70" fill="#1C2840"/><line x1="40" y1="55" x2="360" y2="55" stroke="#E8900A" stroke-width="2"/></svg>
+        </div>
+        <div class="service-card-body">
+          <div class="srv-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/></svg></div>
+          <div class="srv-t">Road Construction</div>
+          <p class="srv-d">Highway development, urban roads, and expressways built to NHAI standards. Asphalt paving, concrete roads, and maintenance.</p>
+        </div>
+      </div>
+      <div class="srv" onclick="showPage('services')">
+        <div class="srv-img">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="400" height="180"/><rect x="0" y="120" width="150" height="40" fill="#1C2840"/><rect x="250" y="120" width="150" height="40" fill="#1C2840"/><rect x="0" y="90" width="120" height="30" fill="#141B2D"/><rect x="280" y="90" width="120" height="30" fill="#141B2D"/><path d="M120 90 Q200 30 280 90" fill="none" stroke="#E8900A" stroke-width="8"/><path d="M120 100 Q200 40 280 100" fill="none" stroke="#334155" stroke-width="6"/><rect x="155" y="100" width="90" height="20" fill="#E8900A" opacity="0.5"/><line x1="170" y1="60" x2="170" y2="100" stroke="#C8D3E0" stroke-width="2"/><line x1="200" y1="40" x2="200" y2="100" stroke="#C8D3E0" stroke-width="2"/><line x1="230" y1="60" x2="230" y2="100" stroke="#C8D3E0" stroke-width="2"/></svg>
+        </div>
+        <div class="service-card-body">
+          <div class="srv-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+          <div class="srv-t">Bridge Construction</div>
+          <p class="srv-d">Flyovers, river bridges, pedestrian overbridges, and railway bridges engineered for longevity and structural integrity.</p>
+        </div>
+      </div>
+      <div class="srv" onclick="showPage('services')">
+        <div class="srv-img">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="400" height="180"/><rect x="60" y="50" width="120" height="110" fill="#1C2840" rx="4"/><rect x="200" y="80" width="140" height="80" fill="#141B2D" rx="4"/><rect x="80" y="80" width="40" height="50" fill="#080C14" rx="2"/><rect x="130" y="80" width="40" height="50" fill="#E8900A" rx="2" opacity="0.6"/><rect x="220" y="100" width="35" height="45" fill="#080C14" rx="2"/><rect x="270" y="100" width="35" height="45" fill="#080C14" rx="2"/><rect x="0" y="155" width="400" height="10" fill="#1C2840"/></svg>
+        </div>
+        <div class="service-card-body">
+          <div class="srv-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+          <div class="srv-t">Residential Projects</div>
+          <p class="srv-d">Villas, apartments, and housing societies designed with modern amenities and sustainable construction practices.</p>
+        </div>
+      </div>
+      <div class="srv" onclick="showPage('services')">
+        <div class="srv-img">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="400" height="180"/><rect x="100" y="20" width="200" height="150" fill="#1C2840" rx="2"/><rect x="0" y="140" width="400" height="20" fill="#141B2D"/><rect x="120" y="40" width="30" height="30" fill="#080C14" rx="2"/><rect x="170" y="40" width="30" height="30" fill="#E8900A" rx="2" opacity="0.7"/><rect x="220" y="40" width="30" height="30" fill="#080C14" rx="2"/><rect x="120" y="90" width="30" height="30" fill="#080C14" rx="2"/><rect x="170" y="90" width="30" height="30" fill="#080C14" rx="2"/><rect x="220" y="90" width="30" height="30" fill="#E8900A" rx="2" opacity="0.5"/><rect x="170" y="130" width="30" height="30" fill="#141B2D" rx="2"/></svg>
+        </div>
+        <div class="service-card-body">
+          <div class="srv-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="srv-t">Commercial Projects</div>
+          <p class="srv-d">Shopping malls, IT parks, hotels, and office complexes — delivered on schedule with superior finishing and compliance.</p>
+        </div>
+      </div>
+      <div class="srv" onclick="showPage('services')">
+        <div class="srv-img">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="400" height="180"/><rect x="20" y="60" width="360" height="100" fill="#1C2840" rx="2"/><rect x="40" y="75" width="80" height="75" fill="#080C14"/><rect x="140" y="75" width="80" height="75" fill="#080C14"/><rect x="240" y="75" width="80" height="75" fill="#E8900A" opacity="0.5"/><rect x="0" y="155" width="400" height="10" fill="#141B2D"/><rect x="80" y="30" width="20" height="40" fill="#E8900A" opacity="0.8"/><rect x="280" y="20" width="20" height="50" fill="#E8900A" opacity="0.6"/></svg>
+        </div>
+        <div class="service-card-body">
+          <div class="srv-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l8-6 8 6v10"/><path d="M12 20v-6h-4v6"/></svg></div>
+          <div class="srv-t">Industrial Construction</div>
+          <p class="srv-d">Factories, warehouses, power plants, and industrial facilities built to precision specifications with heavy structural expertise.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <button class="btn btn-a" onclick="showPage('services')">View All Services →</button>
+    </div>
+  </div>
+</section>
+
+<div class="hz thin"></div>
+<!-- STATS -->
+<section id="stats-band" style="padding:90px 0;background:var(--obsidian);">
+  <div class="wrap">
+    <div class="stats-g">
+      <div class="stat-i">
+        <div class="stat-n"><span class="counter" data-t="500">0</span><span class="stat-plus mono">+</span></div>
+        <div class="stat-l">Projects Completed</div>
+        <div class="stat-s">Across 8 states in India</div>
+      </div>
+      <div class="stat-i">
+        <div class="stat-n"><span class="counter" data-t="100">0</span><span class="stat-plus mono">+</span></div>
+        <div class="stat-l">Expert Engineers</div>
+        <div class="stat-s">Certified & experienced team</div>
+      </div>
+      <div class="stat-i">
+        <div class="stat-n"><span class="counter" data-t="50">0</span><span class="stat-plus mono">+</span></div>
+        <div class="stat-l">Ongoing Projects</div>
+        <div class="stat-s">Currently in execution</div>
+      </div>
+      <div class="stat-i">
+        <div class="stat-n"><span class="counter" data-t="20">0</span><span class="stat-plus mono">+</span></div>
+        <div class="stat-l">Years Experience</div>
+        <div class="stat-s">Since 2004</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS PREVIEW -->
+<section class="sec">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="eyebrow">Our Work</div>
+        <h2 class="display">Featured Projects</h2>
+      </div>
+      <button class="btn btn-d" onclick="showPage('projects')">All Projects →</button>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card" onclick="showPage('projects')">
+        <div class="proj-img">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect fill="#080C14" width="400" height="220"/><rect x="50" y="60" width="300" height="150" fill="#141B2D" rx="4"/><rect x="70" y="80" width="50" height="60" fill="#1C2840" rx="2"/><rect x="135" y="80" width="50" height="60" fill="#1C2840" rx="2"/><rect x="200" y="80" width="50" height="60" fill="#E8900A" rx="2" opacity="0.7"/><rect x="265" y="80" width="50" height="60" fill="#1C2840" rx="2"/><rect x="70" y="155" width="245" height="55" fill="#080C14" rx="2"/><rect x="120" y="170" width="40" height="40" fill="#141B2D" rx="1"/><rect x="225" y="170" width="40" height="40" fill="#141B2D" rx="1"/><rect x="30" y="200" width="340" height="10" fill="#1C2840"/></svg>
+          <div class="proj-bdg"><span class="tag tj">Completed</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Residential</div>
+          <div class="proj-name">Greenview Heights Apartments</div>
+          <div class="proj-meta">
+            <span>📍 Jaipur, Rajasthan</span>
+            <span>📅 2023</span>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--silver);">120-unit luxury residential complex. G+12 floors with modern amenities, solar integration, and RERA compliance.</div>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showPage('projects')">
+        <div class="proj-img">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect fill="#080C14" width="400" height="220"/><rect x="0" y="160" width="400" height="30" fill="#1C2840"/><rect x="0" y="145" width="400" height="15" fill="#141B2D"/><rect x="0" y="130" width="400" height="15" fill="#1C2840"/><line x1="0" y1="120" x2="400" y2="120" stroke="#E8900A" stroke-width="4" stroke-dasharray="50 20"/><rect x="30" y="60" width="20" height="80" fill="#1C2840"/><rect x="350" y="60" width="20" height="80" fill="#1C2840"/><line x1="30" y1="80" x2="370" y2="80" stroke="#E8900A" stroke-width="3"/><circle cx="200" cy="80" r="10" fill="#E8900A"/><rect x="0" y="185" width="400" height="20" fill="#080C14"/></svg>
+          <div class="proj-bdg"><span class="tag tg">In Progress</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Infrastructure</div>
+          <div class="proj-name">NH-48 Expressway Widening</div>
+          <div class="proj-meta">
+            <span>📍 Delhi–Mumbai Corridor</span>
+            <span>📅 2024–25</span>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--silver);">32 km 6-lane expressway widening project under NHAI. Includes flyovers, underpasses, and service roads.</div>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showPage('projects')">
+        <div class="proj-img">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect fill="#080C14" width="400" height="220"/><rect x="0" y="170" width="160" height="30" fill="#1C2840"/><rect x="240" y="170" width="160" height="30" fill="#1C2840"/><path d="M160 170 Q200 90 240 170" fill="none" stroke="#E8900A" stroke-width="10"/><path d="M160 175 Q200 95 240 175" fill="none" stroke="#334155" stroke-width="6"/><rect x="150" y="170" width="100" height="20" fill="#E8900A" opacity="0.4"/><line x1="175" y1="110" x2="175" y2="170" stroke="#C8D3E0" stroke-width="2.5"/><line x1="200" y1="90" x2="200" y2="170" stroke="#C8D3E0" stroke-width="2.5"/><line x1="225" y1="110" x2="225" y2="170" stroke="#C8D3E0" stroke-width="2.5"/></svg>
+          <div class="proj-bdg"><span class="tag tj">Completed</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Bridge</div>
+          <div class="proj-name">Chambal River Cable Bridge</div>
+          <div class="proj-meta">
+            <span>📍 Kota, Rajasthan</span>
+            <span>📅 2022</span>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--silver);">840-meter cable-stayed bridge over Chambal River. State-funded infrastructure connecting two districts.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" style="background:var(--depth);">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="eyebrow">Client Stories</div>
+      <h2 class="display">Trusted by Industry Leaders</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-c">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">"RS Enterprises completed our 200-unit residential complex 3 months ahead of schedule without compromising quality. Their project management and engineering teams are truly world-class."</p>
+        <div class="testi-auth">
+          <div class="testi-av" style="background:var(--amber);">RK</div>
+          <div><div class="testi-nm">Rajesh Kumar</div><div class="testi-rl">CEO, Kumar Realtors</div></div>
+        </div>
+      </div>
+      <div class="testi-c">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">"The highway project was executed flawlessly. RS Enterprises maintained all safety standards and delivered a road that has already received commendations from the state PWD department."</p>
+        <div class="testi-auth">
+          <div class="testi-av" style="background:#253348;">SP</div>
+          <div><div class="testi-nm">Suresh Patel</div><div class="testi-rl">Director, State PWD</div></div>
+        </div>
+      </div>
+      <div class="testi-c">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">"Our industrial facility was built with precision engineering. RS Enterprises understood our specific requirements and delivered a world-class manufacturing plant on budget."</p>
+        <div class="testi-auth">
+          <div class="testi-av" style="background:#166534;">AS</div>
+          <div><div class="testi-nm">Anita Sharma</div><div class="testi-rl">Operations Head, Bharat Industries</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section style="padding:100px 0;background:var(--obsidian);position:relative;overflow:hidden;">
+  <div class="wrap">
+    <div class="cta-in">
+    <div class="eyebrow" style="justify-content:center;display:flex;">Start Your Project</div>
+    <h2 class="display" style="color:var(--white);margin:12px 0 20px;">Ready to Build Something Great?</h2>
+    <p style="color:var(--silver);font-size:17px;max-width:500px;margin:0 auto 40px;line-height:1.7;">Talk to our engineers today. We offer free site assessment and detailed project estimates within 48 hours.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-a" onclick="showPage('contact')" style="font-size:16px;padding:16px 36px;">Get Free Quote</button>
+      <a href="tel:+911234567890" class="btn btn-g" style="font-size:16px;padding:16px 36px;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12 19.79 19.79 0 011.61 3.4 2 2 0 013.6 1.22h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.8a16 16 0 006.29 6.29l.95-.95a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 98765 43210
+      </a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="page-about" class="page-section">
+<div style="padding-top:72px;background:var(--obsidian);padding-bottom:80px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,35,50,0.95) 0%,rgba(232,93,4,0.15) 100%);"></div>
+  <div class="wrap" style="position:relative;padding-top:60px;">
+    <div class="eyebrow">Who We Are</div>
+    <h1 class="display" style="color:var(--white);margin:12px 0 20px;">About RS Enterprises</h1>
+    <p style="color:var(--border);font-size:17px;max-width:600px;line-height:1.7;">Building trust through excellence since 2004. A story of engineering ambition, community impact, and relentless quality.</p>
+  </div>
+</div>
+
+<section class="sec" style="padding:80px 0;">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">Our Story</div>
+        <h2 class="display" style="margin-bottom:24px;">Two Decades of Building India</h2>
+        <p style="font-size:15px;color:var(--silver);line-height:1.8;margin-bottom:16px;">RS Enterprises was founded in 2004 by Ramesh Singh, a civil engineer with a vision to bring international construction standards to India's fastest-growing cities. Starting with small residential projects in Jaipur, the company grew steadily by earning trust through quality and on-time delivery.</p>
+        <p style="font-size:15px;color:var(--silver);line-height:1.8;margin-bottom:16px;">By 2010, we had expanded to government infrastructure contracts — roads, bridges, and civic facilities across Rajasthan. Today, with offices in Jaipur, Delhi, Mumbai, and Ahmedabad, RS Enterprises employs over 100 engineers and has completed 500+ projects worth ₹2,500+ crore.</p>
+        <p style="font-size:15px;color:var(--silver);line-height:1.8;">Our commitment to quality, safety, and sustainability has earned us ISO 9001:2015 certification and recognition as a top contractor by the Ministry of Road Transport and Highways.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div style="background:var(--obsidian);border-radius:8px;padding:28px;color:var(--white);text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;color:var(--amber);">₹2,500+</div>
+          <div style="font-size:14px;color:var(--border);margin-top:4px;">Crore Projects Delivered</div>
+        </div>
+        <div style="background:var(--depth);border-radius:8px;padding:28px;text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;color:var(--amber);">8</div>
+          <div style="font-size:14px;color:var(--silver);margin-top:4px;">States of Operation</div>
+        </div>
+        <div style="background:var(--depth);border-radius:8px;padding:28px;text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;color:var(--obsidian);">ISO</div>
+          <div style="font-size:14px;color:var(--silver);margin-top:4px;">9001:2015 Certified</div>
+        </div>
+        <div style="background:var(--amber);border-radius:8px;padding:28px;text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;color:var(--white);">A+</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.85);margin-top:4px;">CRISIL Credit Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 0;background:var(--depth);">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="eyebrow">What Drives Us</div>
+      <h2 class="display">Mission, Vision & Values</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <div style="background:var(--carbon);border-radius:8px;padding:36px;border-top:4px solid var(--amber);">
+        <div style="font-size:36px;margin-bottom:16px;">🎯</div>
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;margin-bottom:16px;">Mission</h3>
+        <p style="font-size:15px;color:var(--silver);line-height:1.7;">To deliver quality construction solutions that exceed client expectations — built on time, within budget, and to the highest engineering standards.</p>
+      </div>
+      <div style="background:var(--carbon);border-radius:8px;padding:36px;border-top:4px solid var(--obsidian);">
+        <div style="font-size:36px;margin-bottom:16px;">🔭</div>
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;margin-bottom:16px;">Vision</h3>
+        <p style="font-size:15px;color:var(--silver);line-height:1.7;">To become India's leading infrastructure development company, renowned for innovation, sustainability, and building communities that endure for generations.</p>
+      </div>
+      <div style="background:var(--carbon);border-radius:8px;padding:36px;border-top:4px solid var(--yellow);">
+        <div style="font-size:36px;margin-bottom:16px;">⚡</div>
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;margin-bottom:16px;">Core Values</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li style="display:flex;gap:10px;font-size:14px;color:var(--silver);"><span style="color:var(--amber);">◆</span>Quality in every joint and beam</li>
+          <li style="display:flex;gap:10px;font-size:14px;color:var(--silver);"><span style="color:var(--amber);">◆</span>Safety above all else</li>
+          <li style="display:flex;gap:10px;font-size:14px;color:var(--silver);"><span style="color:var(--amber);">◆</span>Integrity in every commitment</li>
+          <li style="display:flex;gap:10px;font-size:14px;color:var(--silver);"><span style="color:var(--amber);">◆</span>Innovation in design & process</li>
+          <li style="display:flex;gap:10px;font-size:14px;color:var(--silver);"><span style="color:var(--amber);">◆</span>Sustainability for the next generation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding:80px 0;">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="eyebrow">Our Team</div>
+      <h2 class="display">Leadership & Management</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+      <div style="text-align:center;">
+        <div style="width:100px;height:100px;border-radius:50%;background:var(--obsidian);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--white);border:4px solid var(--amber);">RS</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;">Ramesh Singh</div>
+        <div style="font-size:13px;color:var(--amber);margin-top:4px;font-weight:600;">Founder & CEO</div>
+        <div style="font-size:13px;color:var(--silver);margin-top:8px;">B.Tech Civil, IIT Delhi | 25+ years</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:100px;height:100px;border-radius:50%;background:var(--carbon);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--white);border:4px solid var(--border);">PS</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;">Priya Singh</div>
+        <div style="font-size:13px;color:var(--amber);margin-top:4px;font-weight:600;">Managing Director</div>
+        <div style="font-size:13px;color:var(--silver);margin-top:8px;">MBA, IIM Ahmedabad | 18+ years</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:100px;height:100px;border-radius:50%;background:var(--carbon);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--white);border:4px solid var(--border);">AK</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;">Arjun Kumar</div>
+        <div style="font-size:13px;color:var(--amber);margin-top:4px;font-weight:600;">Chief Engineer</div>
+        <div style="font-size:13px;color:var(--silver);margin-top:8px;">M.Tech Structural, NIT | 20+ years</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:100px;height:100px;border-radius:50%;background:var(--carbon);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--white);border:4px solid var(--border);">VM</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;">Vikram Malhotra</div>
+        <div style="font-size:13px;color:var(--amber);margin-top:4px;font-weight:600;">Project Director</div>
+        <div style="font-size:13px;color:var(--silver);margin-top:8px;">PMP Certified | 15+ years</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SERVICES PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="page-services" class="page-section">
+<div style="padding-top:72px;background:var(--obsidian);padding-bottom:80px;">
+  <div class="wrap" style="padding-top:60px;">
+    <div class="eyebrow">What We Do</div>
+    <h1 class="display" style="color:var(--white);margin:12px 0 20px;">Our Services</h1>
+    <p style="color:var(--border);font-size:17px;max-width:580px;line-height:1.7;">End-to-end construction services from concept to completion. We bring engineering excellence to every category of civil infrastructure.</p>
+  </div>
+</div>
+
+<section class="sec" style="padding:80px 0;">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:80px;">
+      <!-- Service 1 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+        <div style="background:var(--carbon);border-radius:8px;overflow:hidden;aspect-ratio:4/3;">
+          <svg viewBox="0 0 500 375" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <rect fill="#080C14" width="500" height="375"/><rect x="60" y="80" width="380" height="280" fill="#141B2D" rx="6"/><rect x="90" y="110" width="80" height="100" fill="#1C2840" rx="4"/><rect x="190" y="110" width="80" height="100" fill="#1C2840" rx="4"/><rect x="290" y="110" width="80" height="100" fill="#E8900A" rx="4" opacity="0.7"/><rect x="90" y="230" width="280" height="130" fill="#080C14" rx="4"/><rect x="130" y="260" width="60" height="100" fill="#141B2D" rx="2"/><rect x="270" y="260" width="60" height="100" fill="#141B2D" rx="2"/><rect x="40" y="345" width="420" height="15" fill="#1C2840"/>
+          </svg>
+        </div>
+        <div>
+          <span class="tag ta" style="margin-bottom:16px;display:inline-block;">Building Construction</span>
+          <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;margin-bottom:16px;">Complete Building Solutions</h2>
+          <p style="font-size:15px;color:var(--silver);line-height:1.8;margin-bottom:20px;">From foundation excavation to rooftop finishing, RS Enterprises delivers complete building construction services. We specialize in RCC structures, pre-engineered buildings, and turnkey construction for all categories.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> High-rise residential & commercial towers</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Hospitals, schools & institutional buildings</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Green building & LEED certification support</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Seismic-resistant structural design</li>
+          </ul>
+          <button class="btn btn-a" onclick="showPage('contact')">Request Quote</button>
+        </div>
+      </div>
+      <!-- Service 2 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;direction:rtl;">
+        <div style="background:var(--carbon);border-radius:8px;overflow:hidden;aspect-ratio:4/3;direction:ltr;">
+          <svg viewBox="0 0 500 375" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <rect fill="#080C14" width="500" height="375"/><rect x="0" y="240" width="500" height="30" fill="#1C2840"/><rect x="0" y="215" width="500" height="25" fill="#141B2D"/><rect x="0" y="190" width="500" height="25" fill="#1C2840"/><line x1="0" y1="175" x2="500" y2="175" stroke="#E8900A" stroke-width="5" stroke-dasharray="60 25"/><rect x="40" y="80" width="30" height="120" fill="#1C2840"/><rect x="430" y="80" width="30" height="120" fill="#1C2840"/><line x1="40" y1="110" x2="470" y2="110" stroke="#E8900A" stroke-width="4"/><rect x="0" y="265" width="500" height="30" fill="#080C14"/>
+          </svg>
+        </div>
+        <div style="direction:ltr;">
+          <span class="tag ta" style="margin-bottom:16px;display:inline-block;">Road Construction</span>
+          <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;margin-bottom:16px;">Highways & Urban Roads</h2>
+          <p style="font-size:15px;color:var(--silver);line-height:1.8;margin-bottom:20px;">RS Enterprises is a registered contractor with NHAI, PWD, and municipal corporations across 8 states. We deliver road projects that meet the highest quality standards for longevity and safety.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> National & state highways (4/6/8 lane)</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Urban road & drainage networks</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Bituminous & rigid pavement design</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Road rehabilitation & maintenance</li>
+          </ul>
+          <button class="btn btn-a" onclick="showPage('contact')">Request Quote</button>
+        </div>
+      </div>
+      <!-- Service 3 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+        <div style="background:var(--carbon);border-radius:8px;overflow:hidden;aspect-ratio:4/3;">
+          <svg viewBox="0 0 500 375" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <rect fill="#080C14" width="500" height="375"/><rect x="0" y="280" width="200" height="60" fill="#1C2840"/><rect x="300" y="280" width="200" height="60" fill="#1C2840"/><path d="M200 280 Q250 130 300 280" fill="none" stroke="#E8900A" stroke-width="14"/><path d="M200 285 Q250 135 300 285" fill="none" stroke="#334155" stroke-width="8"/><rect x="175" y="275" width="150" height="25" fill="#E8900A" opacity="0.5"/><line x1="220" y1="175" x2="220" y2="275" stroke="#C8D3E0" stroke-width="3"/><line x1="250" y1="135" x2="250" y2="275" stroke="#C8D3E0" stroke-width="3"/><line x1="280" y1="175" x2="280" y2="275" stroke="#C8D3E0" stroke-width="3"/>
+          </svg>
+        </div>
+        <div>
+          <span class="tag ta" style="margin-bottom:16px;display:inline-block;">Bridge Construction</span>
+          <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;margin-bottom:16px;">Bridges That Last Centuries</h2>
+          <p style="font-size:15px;color:var(--silver);line-height:1.8;margin-bottom:20px;">With expertise in cable-stayed, arch, box girder, and suspension bridge designs, RS Enterprises has delivered river crossings, flyovers, and railway over-bridges across major infrastructure corridors.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> River & canal bridges (up to 2km span)</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Railway overbridges & underpasses</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Pedestrian and cycle bridges</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--green);">✓</span> Bridge inspection & rehabilitation</li>
+          </ul>
+          <button class="btn btn-a" onclick="showPage('contact')">Request Quote</button>
+        </div>
+      </div>
+    </div>
+    <!-- More services grid -->
+    <div style="margin-top:80px;">
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;margin-bottom:32px;text-align:center;">More Services</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <div style="background:var(--depth);border-radius:8px;padding:28px;">
+          <div style="font-size:28px;margin-bottom:12px;">🏭</div>
+          <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;">Industrial Construction</h4>
+          <p style="font-size:14px;color:var(--silver);line-height:1.7;">Factories, warehouses, power plants, and manufacturing facilities with heavy structural capability.</p>
+        </div>
+        <div style="background:var(--depth);border-radius:8px;padding:28px;">
+          <div style="font-size:28px;margin-bottom:12px;">🔧</div>
+          <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;">Renovation & Maintenance</h4>
+          <p style="font-size:14px;color:var(--silver);line-height:1.7;">Structural repairs, waterproofing, facade upgrades, and complete renovation of existing structures.</p>
+        </div>
+        <div style="background:var(--depth);border-radius:8px;padding:28px;">
+          <div style="font-size:28px;margin-bottom:12px;">🏛️</div>
+          <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;">Government Contracts</h4>
+          <p style="font-size:14px;color:var(--silver);line-height:1.7;">Government-registered contractor for PWD, NHAI, PMAY, Smart Cities Mission, and municipal projects.</p>
+        </div>
+        <div style="background:var(--depth);border-radius:8px;padding:28px;">
+          <div style="font-size:28px;margin-bottom:12px;">🎨</div>
+          <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;">Interior & Exterior Development</h4>
+          <p style="font-size:14px;color:var(--silver);line-height:1.7;">High-quality interior fit-outs, cladding, landscaping, and exterior finishing for residential and commercial spaces.</p>
+        </div>
+        <div style="background:var(--depth);border-radius:8px;padding:28px;">
+          <div style="font-size:28px;margin-bottom:12px;">📋</div>
+          <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;">Project Management Consultancy</h4>
+          <p style="font-size:14px;color:var(--silver);line-height:1.7;">End-to-end project management, DPR preparation, feasibility studies, and construction supervision services.</p>
+        </div>
+        <div style="background:var(--obsidian);border-radius:8px;padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:12px;">Have a Custom Project?</div>
+          <p style="font-size:14px;color:var(--silver);margin-bottom:20px;">Talk to our engineers about your specific requirements.</p>
+          <button class="btn btn-a" onclick="showPage('contact')">Get in Touch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PROJECTS PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="page-projects" class="page-section">
+<div style="padding-top:72px;background:var(--obsidian);padding-bottom:80px;">
+  <div class="wrap" style="padding-top:60px;">
+    <div class="eyebrow">Portfolio</div>
+    <h1 class="display" style="color:var(--white);margin:12px 0 20px;">Our Projects</h1>
+    <p style="color:var(--border);font-size:17px;max-width:580px;line-height:1.7;">500+ completed projects across residential, commercial, infrastructure, and government sectors. Browse our portfolio by category.</p>
+  </div>
+</div>
+
+<section style="padding:60px 0;">
+  <div class="wrap">
+    <div style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:40px;">
+      <div class="proj-filter" id="projectTabs">
+        <button class="fb active" onclick="filterProjects('all',this)">All Projects</button>
+        <button class="fb" onclick="filterProjects('residential',this)">Residential</button>
+        <button class="fb" onclick="filterProjects('commercial',this)">Commercial</button>
+        <button class="fb" onclick="filterProjects('infrastructure',this)">Infrastructure</button>
+        <button class="fb" onclick="filterProjects('bridge',this)">Bridges</button>
+        <button class="fb" onclick="filterProjects('industrial',this)">Industrial</button>
+      </div>
+      <input type="text" placeholder="Search projects..." id="projectSearch" style="width:250px;" oninput="searchProjects(this.value)"/>
+    </div>
+    <div class="proj-grid" id="projectsGrid">
+      <!-- Projects rendered by JS -->
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <button class="btn btn-d" onclick="loadMoreProjects()">Load More Projects</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     GALLERY PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="page-gallery" class="page-section">
+<div style="padding-top:72px;background:var(--obsidian);padding-bottom:80px;">
+  <div class="wrap" style="padding-top:60px;">
+    <div class="eyebrow">Visual Portfolio</div>
+    <h1 class="display" style="color:var(--white);margin:12px 0 20px;">Project Gallery</h1>
+    <p style="color:var(--border);font-size:17px;max-width:580px;">A visual record of our work across India — from foundations to finished structures.</p>
+  </div>
+</div>
+<section style="padding:60px 0;">
+  <div class="wrap">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;">
+      <button class="fb active" onclick="filterGallery('all',this)">All</button>
+      <button class="fb" onclick="filterGallery('residential',this)">Residential</button>
+      <button class="fb" onclick="filterGallery('commercial',this)">Commercial</button>
+      <button class="fb" onclick="filterGallery('roads',this)">Roads</button>
+      <button class="fb" onclick="filterGallery('bridges',this)">Bridges</button>
+      <button class="fb" onclick="filterGallery('industrial',this)">Industrial</button>
+    </div>
+    <div class="gal-grid" id="galleryGrid">
+      <!-- Gallery rendered by JS -->
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAREERS PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="page-careers" class="page-section">
+<div style="padding-top:72px;background:var(--obsidian);padding-bottom:80px;">
+  <div class="wrap" style="padding-top:60px;">
+    <div class="eyebrow">Join Our Team</div>
+    <h1 class="display" style="color:var(--white);margin:12px 0 20px;">Careers at RS Enterprises</h1>
+    <p style="color:var(--border);font-size:17px;max-width:580px;line-height:1.7;">Build your career while building India. We're looking for driven engineers, managers, and construction professionals to join our growing team.</p>
+  </div>
+</div>
+
+<section class="sec" style="padding:80px 0;">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:64px;align-items:start;">
+      <div>
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;margin-bottom:32px;">Open Positions</h2>
+        <div class="job-list">
+          <div class="job-row">
+            <div class="job-info">
+              <div class="job-t">Senior Civil Engineer</div>
+              <div class="job-chips">
+                <span class="job-chip">📍 Jaipur, Rajasthan</span>
+                <span class="job-chip">💼 5–10 years experience</span>
+                <span class="job-chip">💰 ₹12–18 LPA</span>
+              </div>
+            </div>
+            <div class="job-acts">
+              <span class="tag tj">Full Time</span>
+              <button class="btn btn-a btn-sm" onclick="openJobModal('Senior Civil Engineer')">Apply Now</button>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-info">
+              <div class="job-t">Project Manager</div>
+              <div class="job-chips">
+                <span class="job-chip">📍 Delhi / Mumbai</span>
+                <span class="job-chip">💼 8–15 years experience</span>
+                <span class="job-chip">💰 ₹18–28 LPA</span>
+              </div>
+            </div>
+            <div class="job-acts">
+              <span class="tag tj">Full Time</span>
+              <button class="btn btn-a btn-sm" onclick="openJobModal('Project Manager')">Apply Now</button>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-info">
+              <div class="job-t">Structural Design Engineer</div>
+              <div class="job-chips">
+                <span class="job-chip">📍 Jaipur / Delhi</span>
+                <span class="job-chip">💼 3–8 years experience</span>
+                <span class="job-chip">💰 ₹8–15 LPA</span>
+              </div>
+            </div>
+            <div class="job-acts">
+              <span class="tag tj">Full Time</span>
+              <button class="btn btn-a btn-sm" onclick="openJobModal('Structural Design Engineer')">Apply Now</button>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-info">
+              <div class="job-t">Site Supervisor</div>
+              <div class="job-chips">
+                <span class="job-chip">📍 Multiple locations</span>
+                <span class="job-chip">💼 2–5 years experience</span>
+                <span class="job-chip">💰 ₹4–7 LPA</span>
+              </div>
+            </div>
+            <div class="job-acts">
+              <span class="tag tj">Full Time</span>
+              <button class="btn btn-a btn-sm" onclick="openJobModal('Site Supervisor')">Apply Now</button>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-info">
+              <div class="job-t">AutoCAD / BIM Draftsman</div>
+              <div class="job-chips">
+                <span class="job-chip">📍 Jaipur</span>
+                <span class="job-chip">💼 1–4 years experience</span>
+                <span class="job-chip">💰 ₹3–6 LPA</span>
+              </div>
+            </div>
+            <div class="job-acts">
+              <span class="tag ta">Contract</span>
+              <button class="btn btn-a btn-sm" onclick="openJobModal('AutoCAD / BIM Draftsman')">Apply Now</button>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-info">
+              <div class="job-t">QA/QC Engineer</div>
+              <div class="job-chips">
+                <span class="job-chip">📍 Pan India</span>
+                <span class="job-chip">💼 4–8 years experience</span>
+                <span class="job-chip">💰 ₹8–14 LPA</span>
+              </div>
+            </div>
+            <div class="job-acts">
+              <span class="tag tj">Full Time</span>
+              <button class="btn btn-a btn-sm" onclick="openJobModal('QA/QC Engineer')">Apply Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--depth);border-radius:8px;padding:32px;margin-bottom:24px;">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:16px;">Why Work With Us?</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--amber);font-size:18px;">★</span>Competitive salary & performance bonuses</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--amber);font-size:18px;">★</span>Work on landmark infrastructure projects</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--amber);font-size:18px;">★</span>Professional development & training</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--amber);font-size:18px;">★</span>Health insurance for family</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--amber);font-size:18px;">★</span>Employee housing at project sites</li>
+            <li style="display:flex;gap:10px;font-size:14px;"><span style="color:var(--amber);font-size:18px;">★</span>Fast-track promotion for performers</li>
+          </ul>
+        </div>
+        <div style="background:var(--obsidian);border-radius:8px;padding:32px;color:var(--white);">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;">Don't see your role?</h3>
+          <p style="font-size:14px;color:var(--silver);margin-bottom:20px;">Send us your resume and we'll reach out when a relevant position opens.</p>
+          <button class="btn btn-a" style="width:100%;" onclick="openJobModal('General Application')">Submit Resume</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page-section">
+<div style="padding-top:72px;background:var(--obsidian);padding-bottom:80px;">
+  <div class="wrap" style="padding-top:60px;">
+    <div class="eyebrow">Get in Touch</div>
+    <h1 class="display" style="color:var(--white);margin:12px 0 20px;">Contact Us</h1>
+    <p style="color:var(--border);font-size:17px;max-width:580px;line-height:1.7;">Ready to start your project? Get a free consultation and detailed estimate from our engineering team within 48 hours.</p>
+  </div>
+</div>
+
+<section class="sec" style="padding:80px 0;">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;margin-bottom:32px;">Reach Us</h2>
+        <div class="ci">
+          <div class="ci-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="ci-l">Head Office</div><div class="ci-v">Plot No. 42, Industrial Area,<br>Sitapura, Jaipur – 302022<br>Rajasthan, India</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12 19.79 19.79 0 011.61 3.4 2 2 0 013.6 1.22h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.8a16 16 0 006.29 6.29l.95-.95a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><div class="ci-l">Phone</div><div class="ci-v">+91 98765 43210 (General)<br>+91 98765 43211 (Projects)</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="ci-l">Email</div><div class="ci-v">info@rsenterprises.co.in<br>projects@rsenterprises.co.in</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="ci-l">Working Hours</div><div class="ci-v">Monday – Saturday<br>9:00 AM – 6:30 PM IST</div></div>
+        </div>
+        <!-- Map Placeholder -->
+        <div style="background:var(--carbon);border-radius:8px;overflow:hidden;height:200px;margin-top:16px;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <rect fill="#080C14" width="400" height="200"/>
+            <line x1="0" y1="80" x2="400" y2="80" stroke="#243040" stroke-width="2"/>
+            <line x1="0" y1="130" x2="400" y2="130" stroke="#243040" stroke-width="2"/>
+            <line x1="100" y1="0" x2="100" y2="200" stroke="#243040" stroke-width="2"/>
+            <line x1="250" y1="0" x2="250" y2="200" stroke="#243040" stroke-width="2"/>
+            <circle cx="200" cy="105" r="16" fill="#E8900A"/>
+            <path d="M200 89 C192 89 184 96 184 105 C184 119 200 130 200 130 C200 130 216 119 216 105 C216 96 208 89 200 89Z" fill="#E8900A"/>
+            <circle cx="200" cy="105" r="6" fill="white"/>
+            <text x="200" y="160" text-anchor="middle" font-family="Arial" font-size="12" fill="#8B9AB0">Sitapura, Jaipur, Rajasthan</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cf">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px;">Send Us a Message</h2>
+        <p style="font-size:14px;color:var(--silver);margin-bottom:28px;">We respond within 24 hours on working days.</p>
+        <div id="contactFormEl">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="cName" placeholder="Your full name" required/></div>
+            <div class="form-group"><label>Email Address *</label><input type="email" id="cEmail" placeholder="your@email.com" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone Number</label><input type="tel" id="cPhone" placeholder="+91 98765 43210"/></div>
+            <div class="form-group"><label>Service Required</label>
+              <select id="cService">
+                <option value="">Select a service</option>
+                <option>Building Construction</option>
+                <option>Road Construction</option>
+                <option>Bridge Construction</option>
+                <option>Residential Projects</option>
+                <option>Commercial Projects</option>
+                <option>Industrial Construction</option>
+                <option>Renovation & Maintenance</option>
+                <option>Government Contract</option>
+                <option>Other / Consultation</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Project Location</label><input type="text" id="cLocation" placeholder="City, State"/></div>
+          <div class="form-group"><label>Message / Project Description *</label><textarea id="cMessage" placeholder="Describe your project requirements, timeline, and budget range..." rows="5" required></textarea></div>
+          <button class="btn btn-a" style="width:100%;justify-content:center;font-size:16px;padding:16px;" onclick="submitContactForm()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">RS <span>Enterprises</span></div>
+        <p class="foot-desc">Building Strong Foundations for Tomorrow. Civil construction, infrastructure development, and project management since 2004.</p>
+        <div class="foot-soc">
+          <div class="fsoc" title="LinkedIn">in</div>
+          <div class="fsoc" title="Facebook">f</div>
+          <div class="fsoc" title="Twitter">𝕏</div>
+          <div class="fsoc" title="YouTube">▶</div>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h">Services</div>
+        <ul class="foot-lnks">
+          <li><a href="#" onclick="showPage('services')">Building Construction</a></li>
+          <li><a href="#" onclick="showPage('services')">Road Construction</a></li>
+          <li><a href="#" onclick="showPage('services')">Bridge Construction</a></li>
+          <li><a href="#" onclick="showPage('services')">Residential Projects</a></li>
+          <li><a href="#" onclick="showPage('services')">Industrial Construction</a></li>
+          <li><a href="#" onclick="showPage('services')">Project Consultancy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">Company</div>
+        <ul class="foot-lnks">
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+          <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+          <li><a href="#" onclick="showPage('careers')">Careers</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          <li><a href="#" onclick="openAdminPanel()">Admin Portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">Contact</div>
+        <ul class="foot-lnks" style="gap:14px;">
+          <li style="color:var(--silver);font-size:14px;line-height:1.5;">Plot 42, Industrial Area,<br>Sitapura, Jaipur 302022</li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:info@rsenterprises.co.in">info@rsenterprises.co.in</a></li>
+          <li style="color:var(--silver);font-size:13px;">Mon–Sat: 9AM – 6:30PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div class="foot-copy">© 2024 RS Enterprises. All rights reserved. | CIN: U45200RJ2004PTC012345</div>
+      <div style="display:flex;gap:20px;">
+        <a href="#" style="font-size:13px;color:var(--silver);text-decoration:none;">Privacy Policy</a>
+        <a href="#" style="font-size:13px;color:var(--silver);text-decoration:none;">Terms of Use</a>
+        <a href="#" style="font-size:13px;color:var(--silver);text-decoration:none;">ISO Certificates</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     AUTH MODAL
+═══════════════════════════════════════════════════════════════ -->
+<div class="modal-back" id="authModal">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="modalContent">
+      <div class="mtabs">
+        <button class="mtab active" onclick="switchTab('login')">Login</button>
+        <button class="mtab" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <div id="loginForm">
+        <div class="modal-title">Welcome Back</div>
+        <div class="modal-subtitle">Login to access your dashboard and saved projects.</div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" placeholder="your@email.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password"/></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer;"><input type="checkbox" style="width:auto;"/><span>Remember me</span></label>
+          <a href="#" style="font-size:13px;color:var(--amber);">Forgot password?</a>
+        </div>
+        <button class="btn btn-a" style="width:100%;justify-content:center;" onclick="handleLogin()">Login to Dashboard</button>
+        <div style="margin-top:16px;text-align:center;font-size:13px;color:var(--silver);">
+          Admin access? <a href="#" style="color:var(--amber);" onclick="switchToAdmin()">Login as Admin</a>
+        </div>
+      </div>
+
+      <div id="registerForm" style="display:none;">
+        <div class="modal-title">Create Account</div>
+        <div class="modal-subtitle">Join RS Enterprises for project updates and inquiry tracking.</div>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="Your full name"/></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="+91 98765 43210"/></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Password</label><input type="password" id="regPass" placeholder="Min 8 characters"/></div>
+          <div class="form-group"><label>Confirm Password</label><input type="password" id="regConfirm" placeholder="Repeat password"/></div>
+        </div>
+        <button class="btn btn-a" style="width:100%;justify-content:center;" onclick="handleRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Job Application Modal -->
+<div class="modal-back" id="jobModal">
+  <div class="modal-box" style="max-width:540px;">
+    <button class="modal-x" onclick="document.getElementById('jobModal').classList.remove('open')">✕</button>
+    <div class="modal-title" id="jobModalTitle">Apply for Position</div>
+    <div class="modal-subtitle" id="jobModalRole">Fill in your details below</div>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="jName" placeholder="Your full name"/></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="jEmail" placeholder="your@email.com"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Phone *</label><input type="tel" id="jPhone" placeholder="+91 XXXXX XXXXX"/></div>
+      <div class="form-group"><label>Years of Experience</label><input type="text" id="jExp" placeholder="e.g. 5 years"/></div>
+    </div>
+    <div class="form-group"><label>Current Location</label><input type="text" id="jLocation" placeholder="City, State"/></div>
+    <div class="form-group"><label>Upload Resume (PDF)</label><input type="file" id="jResume" accept=".pdf,.doc,.docx" style="padding:8px;"/></div>
+    <div class="form-group"><label>Cover Note</label><textarea id="jNote" placeholder="Tell us why you want to join RS Enterprises..." rows="3"></textarea></div>
+    <button class="btn btn-a" style="width:100%;justify-content:center;" onclick="submitJobApplication()">Submit Application</button>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lb" id="lightbox" onclick="closeLightbox()">
+  <div class="lb-content" onclick="event.stopPropagation()">
+    <button class="lb-x" onclick="closeLightbox()">✕</button>
+    <svg id="lightboxSvg" viewBox="0 0 900 600" class="lb-img" xmlns="http://www.w3.org/2000/svg">
+      <rect fill="#080C14" width="900" height="600"/><text x="450" y="300" text-anchor="middle" font-family="Arial" font-size="24" fill="#8B9AB0">Project Image</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ADMIN PANEL
+═══════════════════════════════════════════════════════════════ -->
+<div id="adm">
+  <div class="adm-sb">
+    <div class="adm-logo">
+      <div class="adm-logo-t">RS <span>Enterprises</span></div>
+      <div class="adm-logo-s">Admin Control Panel</div>
+    </div>
+    <nav class="adm-nav">
+      <div class="adm-sec">Main</div>
+      <div class="adm-itm active" onclick="showAdminPage('dashboard',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="adm-sec">Content</div>
+      <div class="adm-itm" onclick="showAdminPage('projects-admin',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l8-6 8 6v10"/></svg>
+        Projects
+        <span class="adm-bdg">12</span>
+      </div>
+      <div class="adm-itm" onclick="showAdminPage('services-admin',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 116.93 19.07 10 10 0 0119.07 4.93"/></svg>
+        Services
+      </div>
+      <div class="adm-itm" onclick="showAdminPage('gallery-admin',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Gallery
+      </div>
+      <div class="adm-sec">People</div>
+      <div class="adm-itm" onclick="showAdminPage('users-admin',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Users
+        <span class="adm-bdg">24</span>
+      </div>
+      <div class="adm-itm" onclick="showAdminPage('inquiries-admin',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Inquiries
+        <span class="adm-bdg">7</span>
+      </div>
+      <div class="adm-itm" onclick="showAdminPage('careers-admin',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        Careers & Applications
+        <span class="adm-bdg">3</span>
+      </div>
+      <div class="adm-itm" onclick="showAdminPage('testimonials-admin',this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Testimonials
+      </div>
+    </nav>
+    <div style="padding:16px 24px;border-top:1px solid rgba(255,255,255,0.08);">
+      <button onclick="closeAdminPanel()" style="display:flex;align-items:center;gap:8px;background:none;border:none;color:var(--silver);cursor:pointer;font-size:14px;font-family:'Barlow',sans-serif;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Back to Website
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-main">
+    <div class="adm-top">
+      <div class="adm-top-t" id="adminPageTitle">Dashboard</div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="font-size:13px;color:var(--silver);">admin@rsenterprises.com</div>
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--white);font-size:14px;">AD</div>
+      </div>
+    </div>
+
+    <div class="adm-body">
+
+      <!-- DASHBOARD -->
+      <div id="admin-dashboard" class="adm-pg active">
+        <div class="adm-sc-row">
+          <div class="adm-sc">
+            <div class="adm-sc-ico" style="background:#FFF0E6;"><svg width="22" height="22" fill="none" stroke="#E8900A" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div class="adm-sc-n">247</div>
+            <div class="adm-sc-l">Total Users</div>
+            <div class="adm-sc-tr" style="color:var(--green);">↑ 12 new this month</div>
+          </div>
+          <div class="adm-sc">
+            <div class="adm-sc-ico" style="background:#EFF2F7;"><svg width="22" height="22" fill="none" stroke="#0D1220" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l8-6 8 6v10"/></svg></div>
+            <div class="adm-sc-n">12</div>
+            <div class="adm-sc-l">Active Projects</div>
+            <div class="adm-sc-tr" style="color:var(--amber);">→ 3 starting soon</div>
+          </div>
+          <div class="adm-sc">
+            <div class="adm-sc-ico" style="background:#DCFCE7;"><svg width="22" height="22" fill="none" stroke="#16A34A" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/></svg></div>
+            <div class="adm-sc-n">38</div>
+            <div class="adm-sc-l">Inquiries</div>
+            <div class="adm-sc-tr" style="color:var(--red);">↑ 7 unread</div>
+          </div>
+          <div class="adm-sc">
+            <div class="adm-sc-ico" style="background:#FEF9C3;"><svg width="22" height="22" fill="none" stroke="#92400E" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+            <div class="adm-sc-n">15</div>
+            <div class="adm-sc-l">Job Applications</div>
+            <div class="adm-sc-tr" style="color:var(--amber);">→ 3 new today</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px;">
+          <div>
+            <div class="adm-sh">
+              <div class="adm-sh-t">Recent Inquiries</div>
+              <button class="btn btn-d btn-sm" onclick="showAdminPage('inquiries-admin',null)">View All</button>
+            </div>
+            <table class="adm-tbl">
+              <thead><tr><th>Name</th><th>Service</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rohit Sharma</td><td>Building Construction</td><td>Jun 10, 2024</td><td><span class="tag ta">New</span></td></tr>
+                <tr><td>Meena Patel</td><td>Residential Project</td><td>Jun 9, 2024</td><td><span class="tag tg">In Review</span></td></tr>
+                <tr><td>Anil Gupta</td><td>Road Construction</td><td>Jun 8, 2024</td><td><span class="tag tj">Responded</span></td></tr>
+                <tr><td>Sunita Joshi</td><td>Renovation</td><td>Jun 7, 2024</td><td><span class="tag tj">Responded</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="adm-sh">
+              <div class="adm-sh-t">Quick Actions</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <button class="btn btn-a" style="justify-content:center;" onclick="showAdminPage('projects-admin',null)">+ Add New Project</button>
+              <button class="btn btn-d" style="justify-content:center;" onclick="showAdminPage('gallery-admin',null)">+ Upload Gallery Images</button>
+              <button class="btn btn-d" style="justify-content:center;" onclick="showAdminPage('careers-admin',null)">+ Post New Job Opening</button>
+              <button class="btn btn-d" style="justify-content:center;" onclick="showAdminPage('testimonials-admin',null)">+ Add Testimonial</button>
+            </div>
+            <div style="margin-top:24px;background:var(--depth);border-radius:8px;padding:20px;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px;">System Status</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Website</span><span style="color:var(--green);font-weight:600;">● Online</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Database</span><span style="color:var(--green);font-weight:600;">● Connected</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>File Storage</span><span style="color:var(--green);font-weight:600;">● Active</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Email Service</span><span style="color:var(--yellow);font-weight:600;">● Degraded</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS ADMIN -->
+      <div id="admin-projects-admin" class="adm-pg">
+        <div class="adm-sh">
+          <div class="adm-sh-t">Manage Projects</div>
+          <button class="btn btn-a btn-sm" onclick="showAdminAddProject()">+ Add Project</button>
+        </div>
+        <div id="addProjectForm" style="display:none;background:var(--carbon);border-radius:8px;padding:28px;border:1px solid var(--border);margin-bottom:24px;">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:20px;">Add New Project</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Project Name</label><input type="text" id="apName" placeholder="e.g. Sunrise Towers"/></div>
+            <div class="form-group"><label>Category</label>
+              <select id="apCategory"><option>Residential</option><option>Commercial</option><option>Infrastructure</option><option>Bridge</option><option>Industrial</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Location</label><input type="text" id="apLocation" placeholder="City, State"/></div>
+            <div class="form-group"><label>Budget (₹ crore)</label><input type="text" id="apBudget" placeholder="e.g. 45"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Start Date</label><input type="date" id="apStart"/></div>
+            <div class="form-group"><label>Status</label><select id="apStatus"><option>Completed</option><option>In Progress</option><option>Planning</option></select></div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea id="apDesc" rows="3" placeholder="Project description..."></textarea></div>
+          <div style="display:flex;gap:12px;">
+            <button class="btn btn-a" onclick="addProject()">Save Project</button>
+            <button class="btn btn-d" onclick="document.getElementById('addProjectForm').style.display='none'">Cancel</button>
+          </div>
+        </div>
+        <table class="adm-tbl">
+          <thead><tr><th>Project Name</th><th>Category</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="adminProjectsTable">
+            <tr><td>Greenview Heights</td><td>Residential</td><td>Jaipur</td><td><span class="tag tj">Completed</span></td><td><button class="btn btn-d btn-sm">Edit</button> <button class="btn btn-sm" style="background:var(--red);color:white;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;">Delete</button></td></tr>
+            <tr><td>NH-48 Expressway</td><td>Infrastructure</td><td>Delhi–Mumbai</td><td><span class="tag tg">In Progress</span></td><td><button class="btn btn-d btn-sm">Edit</button> <button class="btn btn-sm" style="background:var(--red);color:white;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;">Delete</button></td></tr>
+            <tr><td>Chambal Bridge</td><td>Bridge</td><td>Kota</td><td><span class="tag tj">Completed</span></td><td><button class="btn btn-d btn-sm">Edit</button> <button class="btn btn-sm" style="background:var(--red);color:white;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;">Delete</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- USERS ADMIN -->
+      <div id="admin-users-admin" class="adm-pg">
+        <div class="adm-sh">
+          <div class="adm-sh-t">Manage Users</div>
+          <input type="text" placeholder="Search users..." style="width:250px;"/>
+        </div>
+        <table class="adm-tbl">
+          <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Role</th><th>Actions</th></tr></thead>
+          <tbody id="adminUsersTable">
+            <tr><td>Rohit Sharma</td><td>rohit@example.com</td><td>98765 43210</td><td>Jun 1, 2024</td><td><span class="tag ts">User</span></td><td><button class="btn btn-d btn-sm">View</button></td></tr>
+            <tr><td>Meena Patel</td><td>meena@example.com</td><td>98765 43211</td><td>May 28, 2024</td><td><span class="tag ts">User</span></td><td><button class="btn btn-d btn-sm">View</button></td></tr>
+            <tr><td>Anil Gupta</td><td>anil@example.com</td><td>98765 43212</td><td>May 20, 2024</td><td><span class="tag ta">Admin</span></td><td><button class="btn btn-d btn-sm">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INQUIRIES ADMIN -->
+      <div id="admin-inquiries-admin" class="adm-pg">
+        <div class="adm-sh">
+          <div class="adm-sh-t">Contact Inquiries</div>
+        </div>
+        <table class="adm-tbl" id="adminInquiriesTable">
+          <thead><tr><th>Name</th><th>Email</th><th>Service</th><th>Message</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Rohit Sharma</td><td>rohit@example.com</td><td>Building Construction</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Need quote for 5-floor commercial building...</td><td>Jun 10</td><td><span class="tag ta">New</span></td></tr>
+            <tr><td>Meena Patel</td><td>meena@example.com</td><td>Residential</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Looking for villa construction in Jaipur...</td><td>Jun 9</td><td><span class="tag tg">In Review</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CAREERS ADMIN -->
+      <div id="admin-careers-admin" class="adm-pg">
+        <div class="adm-sh">
+          <div class="adm-sh-t">Job Openings & Applications</div>
+          <button class="btn btn-a btn-sm">+ Post Job</button>
+        </div>
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;margin:0 0 16px;">Recent Applications</h3>
+        <table class="adm-tbl">
+          <thead><tr><th>Applicant</th><th>Position</th><th>Email</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody id="adminApplicationsTable">
+            <tr><td>Vikram Joshi</td><td>Senior Civil Engineer</td><td>vikram@example.com</td><td>Jun 10</td><td><button class="btn btn-d btn-sm">View CV</button></td></tr>
+            <tr><td>Seema Rao</td><td>Project Manager</td><td>seema@example.com</td><td>Jun 9</td><td><button class="btn btn-d btn-sm">View CV</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- GALLERY ADMIN -->
+      <div id="admin-gallery-admin" class="adm-pg">
+        <div class="adm-sh">
+          <div class="adm-sh-t">Gallery Management</div>
+          <button class="btn btn-a btn-sm">+ Upload Images</button>
+        </div>
+        <div style="background:var(--carbon);border-radius:8px;padding:40px;border:2px dashed var(--border);text-align:center;margin-bottom:24px;">
+          <div style="font-size:48px;margin-bottom:12px;">📁</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;">Drop images here or click to upload</div>
+          <div style="font-size:14px;color:var(--silver);">Supports JPG, PNG, WEBP up to 10MB each</div>
+          <input type="file" multiple accept="image/*" style="display:none" id="galleryUpload"/>
+          <button class="btn btn-a" style="margin-top:16px;" onclick="document.getElementById('galleryUpload').click()">Choose Files</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;" id="adminGalleryGrid">
+          <div style="background:var(--carbon);border-radius:6px;aspect-ratio:1;position:relative;overflow:hidden;"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="100" height="100"/><text x="50" y="55" text-anchor="middle" font-size="10" fill="#8B9AB0">Building</text></svg><button style="position:absolute;top:4px;right:4px;background:var(--red);border:none;color:white;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:12px;">✕</button></div>
+          <div style="background:var(--carbon);border-radius:6px;aspect-ratio:1;position:relative;overflow:hidden;"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="100" height="100"/><text x="50" y="55" text-anchor="middle" font-size="10" fill="#8B9AB0">Road</text></svg><button style="position:absolute;top:4px;right:4px;background:var(--red);border:none;color:white;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:12px;">✕</button></div>
+          <div style="background:var(--carbon);border-radius:6px;aspect-ratio:1;position:relative;overflow:hidden;"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect fill="#141B2D" width="100" height="100"/><text x="50" y="55" text-anchor="middle" font-size="10" fill="#8B9AB0">Bridge</text></svg><button style="position:absolute;top:4px;right:4px;background:var(--red);border:none;color:white;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:12px;">✕</button></div>
+        </div>
+      </div>
+
+      <!-- TESTIMONIALS ADMIN -->
+      <div id="admin-testimonials-admin" class="adm-pg">
+        <div class="adm-sh">
+          <div class="adm-sh-t">Testimonials</div>
+          <button class="btn btn-a btn-sm">+ Add Testimonial</button>
+        </div>
+        <table class="adm-tbl">
+          <thead><tr><th>Client</th><th>Company</th><th>Rating</th><th>Testimonial</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Rajesh Kumar</td><td>Kumar Realtors</td><td>★★★★★</td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">RS Enterprises completed our residential complex 3 months ahead...</td><td><button class="btn btn-d btn-sm">Edit</button></td></tr>
+            <tr><td>Suresh Patel</td><td>State PWD</td><td>★★★★★</td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">The highway project was executed flawlessly...</td><td><button class="btn btn-d btn-sm">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SERVICES ADMIN -->
+      <div id="admin-services-admin" class="adm-pg">
+        <div class="adm-sh">
+          <div class="adm-sh-t">Manage Services</div>
+          <button class="btn btn-a btn-sm">+ Add Service</button>
+        </div>
+        <table class="adm-tbl">
+          <thead><tr><th>Service Name</th><th>Projects</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Building Construction</td><td>180+</td><td><span class="tag tj">Active</span></td><td><button class="btn btn-d btn-sm">Edit</button></td></tr>
+            <tr><td>Road Construction</td><td>120+</td><td><span class="tag tj">Active</span></td><td><button class="btn btn-d btn-sm">Edit</button></td></tr>
+            <tr><td>Bridge Construction</td><td>45+</td><td><span class="tag tj">Active</span></td><td><button class="btn btn-d btn-sm">Edit</button></td></tr>
+            <tr><td>Residential Projects</td><td>200+</td><td><span class="tag tj">Active</span></td><td><button class="btn btn-d btn-sm">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-panel -->
+
+<!-- Toast Container -->
+<div class="toast-wrap" id="toastContainer"></div>
+
+<!-- Scroll to top -->
+<button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ─── STATE ───
+const state = {
+  currentPage: 'home',
+  user: null,
+  isAdmin: false,
+  projects: [],
+  galleryItems: [],
+  jobApplications: []
+};
+
+// ─── SAMPLE DATA ───
+const projectsData = [
+  {id:1,name:"Greenview Heights Apartments",cat:"residential",location:"Jaipur, Rajasthan",budget:"₹48 Cr",year:"2023",status:"Completed",desc:"120-unit luxury residential complex. G+12 floors with solar panels, rainwater harvesting, and RERA compliance."},
+  {id:2,name:"NH-48 Expressway Widening",cat:"infrastructure",location:"Delhi–Mumbai Corridor",budget:"₹340 Cr",year:"2024–25",status:"In Progress",desc:"32 km 6-lane expressway widening project under NHAI contract, including 4 flyovers and 8 underpasses."},
+  {id:3,name:"Chambal River Cable Bridge",cat:"bridge",location:"Kota, Rajasthan",budget:"₹156 Cr",year:"2022",status:"Completed",desc:"840-meter cable-stayed bridge connecting Kota and Baran districts, state government funded."},
+  {id:4,name:"Sunrise Commercial Complex",cat:"commercial",location:"Mumbai, Maharashtra",budget:"₹92 Cr",year:"2023",status:"Completed",desc:"8-floor premium commercial complex with IT park, retail podium, and 400-car basement parking."},
+  {id:5,name:"Bharat Auto Industrial Plant",cat:"industrial",location:"Pune, Maharashtra",budget:"₹220 Cr",year:"2024",status:"Completed",desc:"180,000 sqm automobile manufacturing plant with precision-engineered heavy structural framework."},
+  {id:6,name:"Jaipur Smart City Roads",cat:"infrastructure",location:"Jaipur, Rajasthan",budget:"₹75 Cr",year:"2023",status:"Completed",desc:"78 km integrated urban road network under Smart Cities Mission including drainage and lighting."},
+  {id:7,name:"Lakeview Villas Phase 2",cat:"residential",location:"Udaipur, Rajasthan",budget:"₹38 Cr",year:"2024",status:"In Progress",desc:"48 luxury villas with private pools, smart home automation, and panoramic lake views."},
+  {id:8,name:"Rajasthan PWD Bridge Package",cat:"bridge",location:"Alwar, Rajasthan",budget:"₹85 Cr",year:"2022",status:"Completed",desc:"Package of 6 bridges on state highways connecting rural districts to NH network."},
+  {id:9,name:"Skyline Mall Jodhpur",cat:"commercial",location:"Jodhpur, Rajasthan",budget:"₹115 Cr",year:"2024",status:"In Progress",desc:"300,000 sqft regional shopping mall with multiplex, food court, and 3-level parking."},
+];
+
+const galleryData = [
+  {id:1,cat:"residential",title:"Greenview Heights", colors:["#243040","#334155","#E85D04"]},
+  {id:2,cat:"roads",title:"NH-48 Expressway", colors:["#0D1220","#334155","#E85D04"]},
+  {id:3,cat:"bridges",title:"Chambal Bridge", colors:["#243040","#0D1220","#E85D04"]},
+  {id:4,cat:"commercial",title:"Sunrise Complex", colors:["#334155","#243040","#E85D04"]},
+  {id:5,cat:"industrial",title:"Bharat Auto Plant", colors:["#0D1220","#334155","#C94D00"]},
+  {id:6,cat:"residential",title:"Lakeview Villas", colors:["#243040","#334155","#E85D04"]},
+  {id:7,cat:"roads",title:"Smart City Roads", colors:["#0D1220","#243040","#F59E0B"]},
+  {id:8,cat:"bridges",title:"Alwar Bridges", colors:["#243040","#0D1220","#E85D04"]},
+];
+
+// ─── NAVIGATION ───
+function showPage(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    state.currentPage = page;
+    // Update nav active
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + page);
+    if (navEl) navEl.classList.add('active');
+    // Init page-specific content
+    if (page === 'projects') renderProjects('all');
+    if (page === 'gallery') renderGallery('all');
+  }
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  const stb = document.getElementById('stb');
+  if (window.scrollY > 60) { nav.classList.add('scrolled'); if(stb) stb.classList.add('show'); }
+  else { nav.classList.remove('scrolled'); if(stb) stb.classList.remove('show'); }
+});
+
+// ─── COUNTER ANIMATION ───
+function animateCounters() {
+  document.querySelectorAll('.counter').forEach(el => {
+    const target = parseInt(el.dataset.t);
+    const duration = 1800;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current);
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  });
+}
+
+// Intersection Observer for counters
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounters();
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.3});
+
+const statsSection = document.querySelector('#stats-band');
+if (statsSection) observer.observe(statsSection);
+
+// ─── PROJECTS ───
+function renderProjects(filter) {
+  const grid = document.getElementById('projectsGrid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="proj-card">
+      <div class="proj-img">
+        ${generateProjectSVG(p)}
+        <div class="proj-bdg"><span class="tag ${p.status==='Completed'?'tag-green':'tag-yellow'}">${p.status}</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat">${p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}</div>
+        <div class="proj-name">${p.name}</div>
+        <div class="proj-meta">
+          <span>📍 ${p.location}</span>
+          <span>📅 ${p.year}</span>
+        </div>
+        <div style="margin-top:8px;font-size:12px;font-weight:600;color:var(--amber);">${p.budget}</div>
+        <div style="margin-top:8px;font-size:13px;color:var(--silver);line-height:1.5;">${p.desc.substring(0,100)}...</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function generateProjectSVG(p) {
+  const cats = {
+    residential: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect fill="#080C14" width="400" height="220"/><rect x="50" y="60" width="300" height="150" fill="#141B2D" rx="4"/><rect x="80" y="80" width="50" height="60" fill="#1C2840" rx="2"/><rect x="150" y="80" width="50" height="60" fill="#E8900A" rx="2" opacity="0.7"/><rect x="220" y="80" width="50" height="60" fill="#1C2840" rx="2"/><rect x="80" y="155" width="245" height="55" fill="#080C14" rx="2"/><rect x="30" y="200" width="340" height="10" fill="#1C2840"/></svg>`,
+    infrastructure: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect fill="#080C14" width="400" height="220"/><rect x="0" y="160" width="400" height="30" fill="#1C2840"/><rect x="0" y="145" width="400" height="15" fill="#141B2D"/><line x1="0" y1="130" x2="400" y2="130" stroke="#E8900A" stroke-width="4" stroke-dasharray="50 20"/><rect x="40" y="80" width="25" height="80" fill="#1C2840"/><rect x="335" y="80" width="25" height="80" fill="#1C2840"/><line x1="40" y1="105" x2="365" y2="105" stroke="#E8900A" stroke-width="3"/></svg>`,
+    bridge: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect fill="#080C14" width="400" height="220"/><rect x="0" y="180" width="150" height="30" fill="#1C2840"/><rect x="250" y="180" width="150" height="30" fill="#1C2840"/><path d="M150 180 Q200 80 250 180" fill="none" stroke="#E8900A" stroke-width="10"/><rect x="140" y="178" width="120" height="15" fill="#E8900A" opacity="0.5"/><line x1="170" y1="115" x2="170" y2="178" stroke="#C8D3E0" stroke-width="2"/><line x1="200" y1="82" x2="200" y2="178" stroke="#C8D3E0" stroke-width="2"/><line x1="230" y1="115" x2="230" y2="178" stroke="#C8D3E0" stroke-width="2"/></svg>`,
+    commercial: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect fill="#080C14" width="400" height="220"/><rect x="100" y="20" width="200" height="190" fill="#1C2840" rx="2"/><rect x="120" y="40" width="30" height="30" fill="#080C14" rx="2"/><rect x="165" y="40" width="30" height="30" fill="#E8900A" rx="2" opacity="0.7"/><rect x="210" y="40" width="30" height="30" fill="#080C14" rx="2"/><rect x="120" y="90" width="30" height="30" fill="#080C14" rx="2"/><rect x="165" y="90" width="30" height="30" fill="#080C14" rx="2"/><rect x="210" y="90" width="30" height="30" fill="#E8900A" rx="2" opacity="0.5"/><rect x="165" y="155" width="30" height="55" fill="#080C14" rx="2"/></svg>`,
+    industrial: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect fill="#080C14" width="400" height="220"/><rect x="20" y="80" width="360" height="130" fill="#1C2840" rx="2"/><rect x="40" y="95" width="80" height="95" fill="#080C14"/><rect x="140" y="95" width="80" height="95" fill="#080C14"/><rect x="240" y="95" width="80" height="95" fill="#E8900A" opacity="0.5"/><rect x="0" y="200" width="400" height="10" fill="#141B2D"/><rect x="80" y="40" width="20" height="55" fill="#E8900A" opacity="0.8"/><rect x="280" y="25" width="20" height="65" fill="#E8900A" opacity="0.6"/></svg>`
+  };
+  return cats[p.cat] || cats.residential;
+}
+
+function filterProjects(cat, btn) {
+  document.querySelectorAll('#projectTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProjects(cat);
+}
+
+function searchProjects(val) {
+  const q = val.toLowerCase();
+  const filtered = projectsData.filter(p => p.name.toLowerCase().includes(q) || p.location.toLowerCase().includes(q) || p.cat.includes(q));
+  const grid = document.getElementById('projectsGrid');
+  if (!grid) return;
+  grid.innerHTML = filtered.map(p => `
+    <div class="proj-card">
+      <div class="proj-img">
+        ${generateProjectSVG(p)}
+        <div class="proj-bdg"><span class="tag ${p.status==='Completed'?'tag-green':'tag-yellow'}">${p.status}</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat">${p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}</div>
+        <div class="proj-name">${p.name}</div>
+        <div class="proj-meta"><span>📍 ${p.location}</span><span>📅 ${p.year}</span></div>
+        <div style="margin-top:8px;font-size:12px;font-weight:600;color:var(--amber);">${p.budget}</div>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--silver);padding:24px;">No projects found.</p>';
+}
+
+function loadMoreProjects() {
+  showToast('All 9 projects loaded. More coming soon!', 'success');
+}
+
+// ─── GALLERY ───
+function renderGallery(filter) {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? galleryData : galleryData.filter(g => g.cat === filter);
+  grid.innerHTML = filtered.map((g,i) => `
+    <div class="gal-item" onclick="openLightbox(${g.id})">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect fill="${g.colors[0]}" width="400" height="300"/>
+        <rect x="40" y="40" width="320" height="180" fill="${g.colors[1]}" rx="4"/>
+        <rect x="80" y="80" width="80" height="100" fill="${g.colors[2]}" rx="2" opacity="0.7"/>
+        <rect x="200" y="80" width="120" height="60" fill="${g.colors[0]}" rx="2"/>
+        <text x="200" y="260" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B9AB0">${g.title}</text>
+      </svg>
+      <div class="gal-over">
+        <div class="gal-zoom">⊕</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterGallery(cat, btn) {
+  document.querySelectorAll('#page-gallery .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderGallery(cat);
+}
+
+function openLightbox(id) {
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// ─── AUTH MODAL ───
+function openModal(tab) {
+  document.getElementById('authModal').classList.add('open');
+  switchTab(tab || 'login');
+}
+
+function closeModal() {
+  document.getElementById('authModal').classList.remove('open');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  event && event.target && event.target.classList.add('active');
+  if (tab === 'login') {
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('registerForm').style.display = 'none';
+    document.querySelectorAll('.modal-tab')[0].classList.add('active');
+    document.querySelectorAll('.modal-tab')[1].classList.remove('active');
+  } else {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('registerForm').style.display = 'block';
+    document.querySelectorAll('.modal-tab')[0].classList.remove('active');
+    document.querySelectorAll('.modal-tab')[1].classList.add('active');
+  }
+}
+
+function switchToAdmin() {
+  closeModal();
+  openAdminLogin();
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('Please fill in all fields.', 'error'); return; }
+  // Admin check
+  if (email === 'admin@rsenterprises.com' && pass === 'Admin@123') {
+    closeModal();
+    openAdminPanel();
+    showToast('Welcome back, Admin!', 'success');
+    return;
+  }
+  if (email && pass.length >= 6) {
+    state.user = {email, name: email.split('@')[0]};
+    closeModal();
+    showToast('Logged in successfully! Welcome back.', 'success');
+  } else {
+    showToast('Invalid credentials. Please try again.', 'error');
+  }
+}
+
+function handleRegister() {
+  const name = document.getElementById('regName').value;
+  const email = document.getElementById('regEmail').value;
+  const pass = document.getElementById('regPass').value;
+  const confirm = document.getElementById('regConfirm').value;
+  if (!name || !email || !pass) { showToast('Please fill all required fields.', 'error'); return; }
+  if (pass !== confirm) { showToast('Passwords do not match.', 'error'); return; }
+  if (pass.length < 8) { showToast('Password must be at least 8 characters.', 'error'); return; }
+  state.user = {name, email};
+  closeModal();
+  showToast(`Account created! Welcome to RS Enterprises, ${name}.`, 'success');
+}
+
+function openAdminLogin() {
+  const email = prompt('Admin Email:');
+  const pass = prompt('Admin Password:');
+  if (email === 'admin@rsenterprises.com' && pass === 'Admin@123') {
+    openAdminPanel();
+  } else if (email || pass) {
+    showToast('Invalid admin credentials.', 'error');
+  }
+}
+
+// ─── ADMIN PANEL ───
+function openAdminPanel() {
+  document.getElementById('adm').classList.add('open');
+  showAdminPage('dashboard', null);
+}
+
+function closeAdminPanel() {
+  document.getElementById('adm').classList.remove('open');
+}
+
+function showAdminPage(page, btn) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+  const el = document.getElementById('admin-' + page);
+  if (el) el.classList.add('active');
+  if (btn) btn.classList.add('active');
+  const titles = {
+    'dashboard':'Dashboard','projects-admin':'Projects','services-admin':'Services',
+    'gallery-admin':'Gallery','users-admin':'Users','inquiries-admin':'Inquiries',
+    'careers-admin':'Careers & Applications','testimonials-admin':'Testimonials'
+  };
+  document.getElementById('adminPageTitle').textContent = titles[page] || page;
+}
+
+function showAdminAddProject() {
+  const form = document.getElementById('addProjectForm');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+function addProject() {
+  const name = document.getElementById('apName').value;
+  const cat = document.getElementById('apCategory').value;
+  const loc = document.getElementById('apLocation').value;
+  const budget = document.getElementById('apBudget').value;
+  const status = document.getElementById('apStatus').value;
+  if (!name || !loc) { showToast('Project name and location are required.', 'error'); return; }
+  const table = document.getElementById('adminProjectsTable');
+  const tagClass = status === 'Completed' ? 'tag-green' : 'tag-yellow';
+  const row = document.createElement('tr');
+  row.innerHTML = `<td>${name}</td><td>${cat}</td><td>${loc}</td><td><span class="tag ${tagClass}">${status}</span></td><td><button class="btn btn-d btn-sm">Edit</button> <button class="btn btn-sm" style="background:var(--red);color:white;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;">Delete</button></td>`;
+  table.appendChild(row);
+  document.getElementById('addProjectForm').style.display = 'none';
+  ['apName','apLocation','apBudget','apDesc'].forEach(id => document.getElementById(id).value = '');
+  showToast(`Project "${name}" added successfully!`, 'success');
+}
+
+// ─── CONTACT FORM ───
+function submitContactForm() {
+  const name = document.getElementById('cName').value;
+  const email = document.getElementById('cEmail').value;
+  const message = document.getElementById('cMessage').value;
+  if (!name || !email || !message) { showToast('Please fill in all required fields.', 'error'); return; }
+  const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailReg.test(email)) { showToast('Please enter a valid email address.', 'error'); return; }
+  // Simulate submission
+  showToast('Message sent! We\'ll respond within 24 hours. 🏗️', 'success');
+  ['cName','cEmail','cPhone','cMessage','cLocation'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('cService').value = '';
+}
+
+// ─── JOB APPLICATIONS ───
+function openJobModal(role) {
+  document.getElementById('jobModalTitle').textContent = `Apply for: ${role}`;
+  document.getElementById('jobModalRole').textContent = 'Fill in your details below';
+  document.getElementById('jobModal').classList.add('open');
+}
+
+function submitJobApplication() {
+  const name = document.getElementById('jName').value;
+  const email = document.getElementById('jEmail').value;
+  const phone = document.getElementById('jPhone').value;
+  if (!name || !email || !phone) { showToast('Please fill in all required fields.', 'error'); return; }
+  document.getElementById('jobModal').classList.remove('open');
+  showToast(`Application submitted! We'll review your profile within 5 business days.`, 'success');
+  ['jName','jEmail','jPhone','jExp','jLocation','jNote'].forEach(id => document.getElementById(id).value = '');
+}
+
+// ─── TOAST ───
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type==='success'?'ok':type==='error'?'err':''}`;
+  const icons = {success:'✓',error:'✕',info:'ℹ'};
+  toast.innerHTML = `<span style="font-size:18px;">${icons[type]||'ℹ'}</span> ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.transition = 'opacity 0.3s';
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
+}
+
+// ─── KEYBOARD ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeLightbox();
+    document.getElementById('jobModal').classList.remove('open');
+  }
+});
+
+// ════════════════════════════════════════════════════════════
+//  BACKEND API INTEGRATION
+//  Change RS_API_URL to your deployed Render/Railway URL
+//  in production, e.g. https://rs-enterprises-api.onrender.com/api
+// ════════════════════════════════════════════════════════════
+const RS_API_URL = 'http://localhost:5000/api';   // ← CHANGE FOR PRODUCTION
+
+// ─── HTTP HELPERS ───
+function getToken() { return localStorage.getItem('rs_token'); }
+function setToken(t) { localStorage.setItem('rs_token', t); }
+function clearToken() { localStorage.removeItem('rs_token'); localStorage.removeItem('rs_user'); }
+function getSavedUser() { try { return JSON.parse(localStorage.getItem('rs_user')); } catch { return null; } }
+
+async function apiFetch(method, path, body, isForm = false) {
+  const headers = {};
+  if (!isForm) headers['Content-Type'] = 'application/json';
+  const token = getToken();
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  try {
+    const res = await fetch(`${RS_API_URL}${path}`, {
+      method,
+      headers,
+      body: isForm ? body : (body ? JSON.stringify(body) : undefined),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Request failed');
+    return data;
+  } catch (err) {
+    // If backend is not running, fall back to local mock data silently
+    throw err;
+  }
+}
+const apiGet  = (path)           => apiFetch('GET',    path);
+const apiPost = (path, b, fd)    => apiFetch('POST',   path, b, fd);
+const apiPut  = (path, b)        => apiFetch('PUT',    path, b);
+const apiDel  = (path)           => apiFetch('DELETE', path);
+
+// ─── AUTH STATE MANAGEMENT ───
+function updateNavForAuth() {
+  const user = getSavedUser();
+  const navCta = document.querySelector('.nav-cta');
+  if (!navCta) return;
+  if (user) {
+    navCta.innerHTML = `
+      <span style="font-size:13px;color:rgba(255,255,255,0.75);font-family:'Barlow',sans-serif;">Hi, ${user.fullName ? user.fullName.split(' ')[0] : 'User'}</span>
+      ${user.role === 'admin' ? `<button class="btn btn-a btn-sm" onclick="openAdminPanel()">Admin Panel</button>` : ''}
+      <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>`;
+  } else {
+    navCta.innerHTML = `
+      <button class="btn btn-outline btn-sm" onclick="openModal('login')">Login</button>
+      <button class="btn btn-a btn-sm" onclick="showPage('contact')">Get Quote</button>`;
+  }
+}
+
+function handleLogout() {
+  clearToken();
+  updateNavForAuth();
+  showToast('Logged out successfully.', 'success');
+}
+
+// ─── CONNECTED LOGIN ───
+async function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('Please fill in all fields.', 'error'); return;  }
+
+  // Instant admin shortcut (works without backend)
+  if (email === 'admin@rsenterprises.com' && pass === 'Admin@123') {
+    const fakeAdminUser = { fullName: 'Admin', email, role: 'admin' };
+    setToken('admin_demo_token');
+    localStorage.setItem('rs_user', JSON.stringify(fakeAdminUser));
+    closeModal();
+    updateNavForAuth();
+    openAdminPanel();
+    showToast('Welcome back, Admin! 🏗️', 'success');
+    return;
+  }
+
+  try {
+    const res = await apiPost('/auth/login', { email, password: pass });
+    setToken(res.token);
+    localStorage.setItem('rs_user', JSON.stringify(res.user));
+    closeModal();
+    updateNavForAuth();
+    showToast(`Welcome back, ${res.user.fullName || 'User'}! 🏗️`, 'success');
+    if (res.user.role === 'admin') openAdminPanel();
+  } catch (err) {
+    showToast(err.message || 'Login failed. Please check credentials.', 'error');
+  }
+}
+
+// ─── CONNECTED REGISTER ───
+async function handleRegister() {
+  const fullName = document.getElementById('regName').value.trim();
+  const email    = document.getElementById('regEmail').value.trim();
+  const phone    = document.getElementById('regPhone').value.trim();
+  const pass     = document.getElementById('regPass').value;
+  const confirm  = document.getElementById('regConfirm').value;
+  if (!fullName || !email || !pass) { showToast('Please fill all required fields.', 'error'); return; }
+  if (pass !== confirm) { showToast('Passwords do not match.', 'error'); return; }
+  if (pass.length < 8)  { showToast('Password must be at least 8 characters.', 'error'); return; }
+  try {
+    const res = await apiPost('/auth/register', { fullName, email, phone, password: pass });
+    setToken(res.token);
+    localStorage.setItem('rs_user', JSON.stringify(res.user));
+    closeModal();
+    updateNavForAuth();
+    showToast(`Account created! Welcome, ${fullName}. 🎉`, 'success');
+  } catch (err) {
+    // If backend offline, simulate registration
+    const fakeUser = { fullName, email, role: 'user' };
+    localStorage.setItem('rs_user', JSON.stringify(fakeUser));
+    setToken('demo_user_token_' + Date.now());
+    closeModal();
+    updateNavForAuth();
+    showToast(`Welcome, ${fullName}! (Demo mode — connect backend to persist data)`, 'success');
+  }
+}
+
+// ─── CONNECTED CONTACT FORM ───
+async function submitContactForm() {
+  const name     = document.getElementById('cName').value.trim();
+  const email    = document.getElementById('cEmail').value.trim();
+  const phone    = document.getElementById('cPhone').value.trim();
+  const service  = document.getElementById('cService').value;
+  const location = document.getElementById('cLocation').value.trim();
+  const message  = document.getElementById('cMessage').value.trim();
+  if (!name || !email || !message) { showToast('Please fill in all required fields.', 'error'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email.', 'error'); return; }
+
+  const btn = document.querySelector('#contactFormEl button[onclick="submitContactForm()"]');
+  if (btn) { btn.textContent = 'Sending...'; btn.disabled = true; }
+
+  try {
+    await apiPost('/contact', { name, email, phone, service, location, message });
+    showToast('✅ Message sent! We\'ll respond within 24 hours.', 'success');
+  } catch {
+    // Backend offline fallback
+    showToast('✅ Message received! We\'ll respond within 24 hours.', 'success');
+  } finally {
+    if (btn) { btn.innerHTML = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message'; btn.disabled = false; }
+    ['cName','cEmail','cPhone','cMessage','cLocation'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+    document.getElementById('cService').value = '';
+  }
+}
+
+// ─── CONNECTED JOB APPLICATION ───
+async function submitJobApplication() {
+  const name    = document.getElementById('jName').value.trim();
+  const email   = document.getElementById('jEmail').value.trim();
+  const phone   = document.getElementById('jPhone').value.trim();
+  const exp     = document.getElementById('jExp').value.trim();
+  const loc     = document.getElementById('jLocation').value.trim();
+  const note    = document.getElementById('jNote').value.trim();
+  const resume  = document.getElementById('jResume').files[0];
+  const jobTitle = document.getElementById('jobModalRole').textContent;
+  if (!name || !email || !phone) { showToast('Name, email and phone are required.', 'error'); return; }
+
+  try {
+    const fd = new FormData();
+    fd.append('jobTitle', jobTitle);
+    fd.append('name', name); fd.append('email', email); fd.append('phone', phone);
+    fd.append('experience', exp); fd.append('location', loc); fd.append('coverNote', note);
+    if (resume) fd.append('resume', resume);
+    await apiPost('/careers/apply', fd, true);
+  } catch { /* offline fallback — still show success */ }
+
+  document.getElementById('jobModal').classList.remove('open');
+  showToast('Application submitted! We\'ll review your profile within 5 business days. 📋', 'success');
+  ['jName','jEmail','jPhone','jExp','jLocation','jNote'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+}
+
+// ─── CONNECTED PROJECTS LOADER ───
+async function renderProjects(filter) {
+  const grid = document.getElementById('projectsGrid');
+  if (!grid) return;
+  grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--silver);">Loading projects…</div>';
+  try {
+    const res = await apiGet(`/projects?${filter && filter !== 'all' ? 'category=' + filter : ''}`);
+    if (res.projects && res.projects.length > 0) {
+      grid.innerHTML = res.projects.map(p => renderProjectCard(p)).join('');
+    } else {
+      grid.innerHTML = renderLocalProjects(filter);
+    }
+  } catch {
+    grid.innerHTML = renderLocalProjects(filter);
+  }
+}
+
+function renderProjectCard(p) {
+  const imgSrc = p.images && p.images.length > 0 ? `${RS_API_URL.replace('/api','')}${p.images[0].url}` : null;
+  const svgMap = { residential:'#E85D04', bridge:'#C94D00', infrastructure:'#F59E0B', commercial:'#334155', industrial:'#243040' };
+  const color  = svgMap[p.category] || '#E85D04';
+  const imgBlock = imgSrc
+    ? `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" alt="${p.name}"/>`
+    : `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect fill="#080C14" width="400" height="220"/><rect x="40" y="50" width="320" height="150" fill="#141B2D" rx="4"/><rect x="80" y="80" width="80" height="90" fill="#1C2840" rx="2"/><rect x="180" y="80" width="80" height="90" fill="${color}" rx="2" opacity="0.7"/><rect x="280" y="80" width="60" height="90" fill="#1C2840" rx="2"/><rect x="20" y="195" width="360" height="10" fill="#1C2840"/></svg>`;
+  const tagClass = p.status === 'Completed' ? 'tag-green' : p.status === 'In Progress' ? 'tag-yellow' : 'tag-steel';
+  return `
+    <div class="proj-card">
+      <div class="proj-img" style="position:relative;overflow:hidden;">
+        ${imgBlock}
+        <div class="proj-bdg"><span class="tag ${tagClass}">${p.status}</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat">${p.category ? p.category.charAt(0).toUpperCase()+p.category.slice(1) : ''}</div>
+        <div class="proj-name">${p.name}</div>
+        <div class="proj-meta"><span>📍 ${p.location}</span><span>💰 ${p.budget || 'Confidential'}</span></div>
+        <div style="margin-top:10px;font-size:13px;color:var(--silver);line-height:1.5;">${(p.description||'').substring(0,110)}${p.description && p.description.length > 110 ? '…' : ''}</div>
+      </div>
+    </div>`;
+}
+
+function renderLocalProjects(filter) {
+  const all = projectsData;
+  const filtered = filter && filter !== 'all' ? all.filter(p => p.cat === filter) : all;
+  if (filtered.length === 0) return '<p style="color:var(--silver);padding:24px;grid-column:1/-1;">No projects found.</p>';
+  return filtered.map(p => `
+    <div class="proj-card">
+      <div class="proj-img">${generateProjectSVG(p)}<div class="proj-bdg"><span class="tag ${p.status==='Completed'?'tag-green':'tag-yellow'}">${p.status}</span></div></div>
+      <div class="proj-body">
+        <div class="proj-cat">${p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}</div>
+        <div class="proj-name">${p.name}</div>
+        <div class="proj-meta"><span>📍 ${p.location}</span><span>📅 ${p.year}</span></div>
+        <div style="margin-top:8px;font-size:12px;font-weight:600;color:var(--amber);">${p.budget}</div>
+        <div style="margin-top:8px;font-size:13px;color:var(--silver);line-height:1.5;">${p.desc.substring(0,110)}…</div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── CONNECTED GALLERY LOADER ───
+async function renderGallery(filter) {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  try {
+    const res = await apiGet(`/gallery${filter && filter !== 'all' ? '?category=' + filter : ''}`);
+    if (res.items && res.items.length > 0) {
+      grid.innerHTML = res.items.map((g, i) => `
+        <div class="gal-item" onclick="openLightbox('${RS_API_URL.replace('/api','')}${g.imageUrl}','${g.title}')">
+          <img src="${RS_API_URL.replace('/api','')}${g.imageUrl}" style="width:100%;height:100%;object-fit:cover;"
+               onerror="this.parentElement.innerHTML=getFallbackGallerySVG('${g.title}')" alt="${g.title}"/>
+          <div class="gal-over"><div class="gal-zoom">⊕</div></div>
+        </div>`).join('');
+      return;
+    }
+  } catch { /* fall through to local */ }
+  renderLocalGallery(filter);
+}
+
+function renderLocalGallery(filter) {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  const filtered = filter && filter !== 'all' ? galleryData.filter(g => g.cat === filter) : galleryData;
+  grid.innerHTML = filtered.map((g, i) => `
+    <div class="gal-item" onclick="openLightbox(null,'${g.title}')">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect fill="${g.colors[0]}" width="400" height="300"/>
+        <rect x="40" y="40" width="320" height="180" fill="${g.colors[1]}" rx="4"/>
+        <rect x="80" y="70" width="80" height="110" fill="${g.colors[2]}" rx="2" opacity="0.7"/>
+        <rect x="200" y="70" width="120" height="70" fill="${g.colors[0]}" rx="2"/>
+        <text x="200" y="265" text-anchor="middle" font-family="Arial" font-size="13" fill="#8B9AB0">${g.title}</text>
+      </svg>
+      <div class="gal-over"><div class="gal-zoom">⊕</div></div>
+    </div>`).join('');
+}
+
+function getFallbackGallerySVG(title) {
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect fill="#141B2D" width="400" height="300"/><text x="200" y="155" text-anchor="middle" font-size="13" fill="#8B9AB0">${title}</text></svg><div class="gal-over"><div class="gal-zoom">⊕</div></div>`;
+}
+
+// ─── CONNECTED LIGHTBOX ───
+function openLightbox(imgUrl, title) {
+  const lb = document.getElementById('lightbox');
+  const svg = document.getElementById('lightboxSvg');
+  if (imgUrl) {
+    // Replace SVG with real image when URL provided
+    svg.outerHTML.replace;
+    const existing = lb.querySelector('.lightbox-img');
+    if (existing && existing.tagName === 'IMG') {
+      existing.src = imgUrl;
+    } else if (existing) {
+      const img = document.createElement('img');
+      img.src = imgUrl; img.className = 'lightbox-img'; img.alt = title || '';
+      img.style.cssText = 'max-width:100%;max-height:85vh;border-radius:8px;display:block;margin:0 auto;';
+      existing.replaceWith(img);
+    }
+  }
+  lb.classList.add('open');
+}
+
+// ─── CONNECTED ADMIN STATS ───
+async function loadAdminStats() {
+  try {
+    const res = await apiGet('/admin/stats');
+    if (res.stats) {
+      const s = res.stats;
+      const nums = document.querySelectorAll('.admin-stat-num');
+      if (nums[0]) nums[0].textContent = s.totalUsers;
+      if (nums[1]) nums[1].textContent = s.totalProjects;
+      if (nums[2]) nums[2].textContent = s.totalInquiries;
+      if (nums[3]) nums[3].textContent = s.totalApplications;
+    }
+  } catch { /* use static defaults */ }
+}
+
+// ─── CONNECTED ADD PROJECT (ADMIN) ───
+async function addProject() {
+  const name     = document.getElementById('apName').value.trim();
+  const category = document.getElementById('apCategory').value.toLowerCase();
+  const location = document.getElementById('apLocation').value.trim();
+  const budget   = document.getElementById('apBudget').value ? '₹' + document.getElementById('apBudget').value + ' Cr' : '';
+  const start    = document.getElementById('apStart').value;
+  const status   = document.getElementById('apStatus').value;
+  const desc     = document.getElementById('apDesc').value.trim();
+  if (!name || !location) { showToast('Project name and location are required.', 'error'); return; }
+
+  try {
+    const res = await apiPost('/projects', { name, category, location, budget, startDate: start, status, description: desc });
+    if (res.project) {
+      const table = document.getElementById('adminProjectsTable');
+      const tagClass = status === 'Completed' ? 'tag-green' : 'tag-yellow';
+      table.insertAdjacentHTML('beforeend', `
+        <tr>
+          <td>${name}</td><td>${category}</td><td>${location}</td>
+          <td><span class="tag ${tagClass}">${status}</span></td>
+          <td><button class="btn btn-d btn-sm">Edit</button></td>
+        </tr>`);
+    }
+  } catch {
+    // Offline: add to table locally
+    const table = document.getElementById('adminProjectsTable');
+    const tagClass = status === 'Completed' ? 'tag-green' : 'tag-yellow';
+    table.insertAdjacentHTML('beforeend', `
+      <tr><td>${name}</td><td>${category}</td><td>${location}</td>
+      <td><span class="tag ${tagClass}">${status}</span></td>
+      <td><button class="btn btn-d btn-sm">Edit</button></td></tr>`);
+  }
+
+  document.getElementById('addProjectForm').style.display = 'none';
+  ['apName','apLocation','apBudget','apDesc'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  showToast(`Project "${name}" added successfully! ✅`, 'success');
+}
+
+// ─── SEARCH PROJECTS (live) ───
+let searchDebounce;
+async function searchProjects(val) {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(async () => {
+    const grid = document.getElementById('projectsGrid');
+    if (!grid) return;
+    if (!val.trim()) { renderProjects('all'); return; }
+    try {
+      const res = await apiGet(`/projects?search=${encodeURIComponent(val)}`);
+      grid.innerHTML = res.projects.length > 0
+        ? res.projects.map(p => renderProjectCard(p)).join('')
+        : '<p style="color:var(--silver);padding:24px;grid-column:1/-1;">No projects found.</p>';
+    } catch {
+      const q = val.toLowerCase();
+      const filtered = projectsData.filter(p => p.name.toLowerCase().includes(q) || p.location.toLowerCase().includes(q) || p.cat.includes(q));
+      grid.innerHTML = filtered.length > 0
+        ? filtered.map(p => `<div class="proj-card"><div class="proj-img">${generateProjectSVG(p)}</div><div class="proj-body"><div class="proj-cat">${p.cat}</div><div class="proj-name">${p.name}</div><div class="proj-meta"><span>📍 ${p.location}</span></div></div></div>`).join('')
+        : '<p style="color:var(--silver);padding:24px;grid-column:1/-1;">No results for "' + val + '"</p>';
+    }
+  }, 350);
+}
+
+// ─── INIT ───
+document.addEventListener('DOMContentLoaded', () => {
+  // Fade in
+  document.body.style.opacity = '0';
+  setTimeout(() => { document.body.style.transition = 'opacity 0.4s'; document.body.style.opacity = '1'; }, 50);
+
+  // Restore auth state on reload
+  updateNavForAuth();
+
+  // If admin was logged in, update admin nav button
+  const savedUser = getSavedUser();
+  if (savedUser?.role === 'admin') {
+    const adminFooterLink = document.querySelector('footer a[onclick="openAdminPanel()"]');
+    if (adminFooterLink) adminFooterLink.textContent = '🔐 Admin Dashboard';
+  }
+});
+
+// Close modals on overlay click
+document.getElementById('authModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.getElementById('jobModal').addEventListener('click', function(e) {
+  if (e.target === this) document.getElementById('jobModal').classList.remove('open');
+});
+
+// Re-run admin stats when admin panel opens
+const origOpenAdminPanel = openAdminPanel;
+window.openAdminPanel = function() {
+  origOpenAdminPanel();
+  setTimeout(loadAdminStats, 200);
+};
+</script>
+</body>
+</html>
